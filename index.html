@@ -39,14 +39,15 @@ svg.teller{display:block;width:100%;height:auto;overflow:visible}
 
 /* Bibliothek */
 .kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:26px 20px}
-.kopf h1 a{text-decoration:none}.kopf h1{font-size:clamp(34px,5vw,46px);color:var(--titel)}
+.kopf h1{font-size:clamp(34px,5vw,46px);color:var(--titel)}
 .sucht{display:flex;gap:10px;width:100%}.sucht .kn{flex:none;min-height:56px}
 .suche{flex:1;min-height:56px;border:0;border-radius:16px;background:var(--karte);padding:0 20px;font-size:18px}
 .suche::placeholder{color:var(--leise);opacity:1}
 .leiste{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px 26px}
 select{min-height:44px;border-radius:12px;border:0;background:var(--karte);padding:0 12px;font-size:16px;font-weight:600}
 #liste{padding-bottom:70px}
-.regalkopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px;padding-block:9px;position:sticky;top:0;z-index:3;background:var(--bg)}.regalkopf h2{font-size:32px}
+.regalkopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
+.unterseite{padding-block:22px 70px}.unterseite h1{font-size:clamp(36px,5vw,46px)}.unterseite .tun{margin:4px 0 20px}.regalkopf h2{font-size:32px}
 .gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px}
 .gitter.arten{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),230px),1fr));gap:22px 14px}
 .rez{display:block;text-decoration:none}
@@ -63,9 +64,10 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 .held{background:var(--karte)}
 [data-stil=dunkel] .held{background:radial-gradient(circle at 72% 40%,color-mix(in srgb,var(--t) 60%,#141816),#1a201d 70%)}
 .held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;padding-block:20px 34px;min-height:min(560px,74vh)}
-.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--karte);border-radius:12px;font-weight:600;white-space:nowrap;text-decoration:none;}
-.oben{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--linie)}.oben .w{display:flex;gap:10px;padding-block:9px}
-.zur svg{width:20px;margin-right:8px;flex:none}
+.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--karte);border-radius:12px;font-weight:600;white-space:nowrap;text-decoration:none}
+.zur svg{width:21px;flex:none}
+#zurueck{background:none;padding:0 14px 0 0;margin-left:-5px;font-size:19px;color:var(--titel)}#zurueck svg{width:25px;margin-right:3px}
+.oben{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--linie)}.oben .w{display:flex;justify-content:space-between;gap:10px;padding-block:6px}
 .karte{background:var(--feld);border-radius:20px;padding:26px}
 .karte h1{font-size:clamp(32px,4.4vw,50px)}
 .karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0}
@@ -139,7 +141,7 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 
 @media(max-width:800px){
 .held .w{grid-template-columns:minmax(0,1fr);padding-block:14px 24px;gap:16px}
-.oben .zur{padding:0 13px}.nurpc{display:none}.suche{font-size:16px;padding:0 14px}.sucht .kn{padding:0 16px}.kopfteil{display:contents}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
+.nurpc{display:none}.suche{font-size:16px;padding:0 14px}.sucht .kn{padding:0 16px}.kopfteil{display:contents}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
 .karte .kn{display:none}
 .inhalt{grid-template-columns:minmax(0,1fr);padding-block:32px 120px}
 .mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--linie)}
@@ -271,35 +273,38 @@ function karte(r) {
   const auch = r.variante && !inVariante(r) ? `auch ${r.variante.kost}` : "";
   return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
-const START = `<a class="zur" href="#" data-start><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg>Startseite</a>`;
-const gitter = (titel, rs, unterseite) => `<div class="regalkopf">${unterseite ? START : ""}<h2>${esc(titel)}</h2></div><div class="gitter">${rs.map(karte).join("")}</div>`;
+const leiste = rechts => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a>${rechts}</div></nav>`;
+const HAUS = `<a class="zur" href="#" data-start aria-label="Startseite" title="Startseite"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg></a>`;
+const gitter = rs => `<div class="gitter">${rs.map(karte).join("")}</div>`;
+const LEER = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
+const jeArt = rs => { const arten = {}; rs.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r))); return arten; };
 const auswahl = () => R.filter(r => (!S.nurVeg || passtVeg(r)) && treffer(r) !== null);
 function vorschlag() { // aus dem, was gerade in der Bibliothek zu sehen ist, nie zweimal dasselbe hintereinander
-  const art = S.von.slice(1); let rs = auswahl();
-  if (!S.q.trim() && art) rs = rs.filter(r => fassung(r).arten.some(a => artId(a) === art));
+  let rs = auswahl();
   if (rs.length > 1) rs = rs.filter(r => r.id !== S.zufall);
   if (!rs.length) return;
   S.zufall = rs[Math.floor(Math.random() * rs.length)].id;
   location.hash = S.zufall;
 }
 function liste() {
-  const da = auswahl(), { art } = ort(), ziel = document.getElementById("liste");
-  const arten = {}; da.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r)));
-  const namen = Object.keys(arten).sort((a, b) => a.localeCompare(b, "de"));
+  const da = auswahl(), ziel = document.getElementById("liste"), arten = jeArt(da), namen = Object.keys(arten).sort((a, b) => a.localeCompare(b, "de"));
   const ordnen = rs => [...rs].sort({ schnell: (a, b) => fassung(a).minuten - fassung(b).minuten, neu: (a, b) => b.neu.localeCompare(a.neu) || abc(a, b) }[S.sort] || abc);
-  const offen = art && namen.find(a => artId(a) === art);
-  if (!da.length || (art && !offen && !S.q)) ziel.innerHTML = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
-  else if (S.q.trim()) ziel.innerHTML = gitter(da.length === 1 ? "1 Treffer" : da.length + " Treffer", ordnen(da), true);
-  else if (offen) ziel.innerHTML = gitter(offen, ordnen(arten[offen]), true);
-  else if (S.sort !== "art") ziel.innerHTML = gitter({ az: "Von A bis Z", schnell: "Schnellste zuerst", neu: "Neueste zuerst" }[S.sort], ordnen(da));
+  if (!da.length) ziel.innerHTML = LEER;
+  else if (S.q.trim()) ziel.innerHTML = `<div class="regalkopf"><h2>${da.length} Treffer</h2><button class="zur" id="sucheweg">Suche löschen</button></div>` + gitter(ordnen(da));
+  else if (S.sort !== "art") ziel.innerHTML = gitter(ordnen(da));
   else {
     const benutzt = new Set(); // möglichst je Art ein anderer Teller
     ziel.innerHTML = `<div class="gitter arten">${namen.map(a => { const rs = arten[a], r = rs.find(x => !benutzt.has(x.id)) || rs[0]; benutzt.add(r.id); return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${artId(a)}">${bild(fassung(r), r.id)}<h3>${esc(a)}</h3><p>${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}</p></a>`; }).join("")}</div>`;
   }
 }
+function artSeite(art) { // eigene Unterseite, damit klar ist, dass man eine Ebene tiefer ist
+  S.q = ""; const arten = jeArt(auswahl()), name = Object.keys(arten).find(a => artId(a) === art), rs = name ? arten[name].sort(abc) : [];
+  document.title = name || "Gut gedeckt"; S.von = location.hash; S.zufall = "";
+  app.innerHTML = leiste("") + `<main class="w unterseite">${name ? `<h1>${esc(name)}</h1><p class="tun">${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}${S.nurVeg ? ", nur vegetarisch" : ""}</p>${gitter(rs)}` : LEER}</main>`;
+}
 function bibliothek() {
-  document.title = "Gut gedeckt"; S.von = location.hash || "#"; S.zufall = "";
-  app.innerHTML = `<div class="w"><header class="kopf"><h1><a href="#" data-start>Gut gedeckt</a></h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
+  document.title = "Gut gedeckt"; S.von = "#"; S.zufall = "";
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
   <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }
@@ -318,8 +323,7 @@ function rezept(r) {
   const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
   const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
-  const zufall = S.zufall === r.id, vonArt = R.flatMap(x => fassung(x).arten).find(a => "#" + artId(a) === S.von);
-  app.innerHTML = `<nav class="oben"><div class="w">${START}${zufall ? (R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : "") : S.q.trim() ? `<a class="zur" href="${esc(S.von)}" id="zurliste">Zur Suche</a>` : vonArt ? `<a class="zur" href="${esc(S.von)}">${esc(vonArt)}</a>` : ""}</div></nav><div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
+  app.innerHTML = leiste(S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : "") + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
   <div class="steuer">${zahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
@@ -404,9 +408,10 @@ function ort() {
   return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "" };
 }
 let letzte = null, kochte = false;
+const stelle = {};
 function zeigen() {
-  const { r, k } = ort(), hier = location.hash, fokus = document.activeElement?.id;
-  if (r && k) kochen(r); else if (r) rezept(r); else bibliothek();
+  const { r, k, art } = ort(), hier = location.hash, fokus = document.activeElement?.id;
+  if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else bibliothek();
   wachbleiben(k);
   if (kochte && !k) setTimeout(nachsehen);
   kochte = k;
@@ -417,7 +422,9 @@ function zeigen() {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button,a"); if (!b) return;
-  if (b.id === "zurliste" && S.von === "#") { e.preventDefault(); history.pushState(null, "", "#"); return zeigen(); }
+  const hier = location.hash || "#";
+  if (b.id === "zurueck") { e.preventDefault(); const ziel = b.getAttribute("href"); history.pushState(null, "", ziel); zeigen(); scrollTo(0, stelle[ziel] || 0); return; }
+  stelle[hier] = scrollY; // beim Zurückgehen wieder an derselben Stelle landen
   if ("start" in b.dataset) { e.preventDefault(); S.q = ""; history.pushState(null, "", "#"); zeigen(); return; }
   if (b.tagName === "A") return;
   const { r } = ort(), d = b.dataset;
@@ -425,6 +432,7 @@ document.addEventListener("click", e => {
   if (d.pause) { const t = S.timer[d.pause]; if (t.pause != null) { t.ende = Date.now() + t.pause; delete t.pause; } else t.pause = t.ende - Date.now(); sichern(); return ticken(); }
   if (d.aus) { S.timer.splice(d.aus, 1); return r ? zeigen() : (sichern(), ticken()); }
   if (b.id === "zufall") return vorschlag();
+  if (b.id === "sucheweg") { S.q = ""; return zeigen(); }
   if (b.id === "stil") { S.stil = stil() === "dunkel" ? "hell" : "dunkel"; sichern(); return faerben(); }
   if (b.id === "nurveg") { S.nurVeg = !S.nurVeg; R.forEach(x => { if (!fleischlos(x.kost)) delete S.variante[x.id]; }); return zeigen(); }
   if (b.id === "alles") { S.q = ""; S.nurVeg = false; history.pushState(null, "", "#"); return zeigen(); }
@@ -448,7 +456,7 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); } });
-document.addEventListener("change", e => { if (e.target.id === "sort") { S.sort = e.target.value; if (S.sort === "art" && ort().art) history.pushState(null, "", "#"); sichern(); liste(); } });
+document.addEventListener("change", e => { if (e.target.id === "sort") { S.sort = e.target.value; sichern(); liste(); } });
 document.addEventListener("keydown", e => {
   if (!ort().k || /INPUT|SELECT/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight") gehe(1); if (e.key === "ArrowLeft") gehe(-1); if (e.key === "Escape") location.hash = ort().r.id;
