@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Gut gedeckt</title>
+<title>Rezepte</title>
 <meta name="claude:search" content="Persönliche Rezeptbibliothek auf Deutsch. Rezepte nach Art sortiert durchsuchen, Personenzahl einstellen, auf vegan oder vegetarisch umschalten und im Kochmodus Schritt für Schritt mit Timern kochen. Helle und dunkle Ansicht im Stil einer iPhone-App mit gezeichneten Tellern, einer pro Person. Auch: Kochbuch, Rezeptesammlung.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Rezepte">
 <meta name="theme-color" content="#f2f2f7">
 <style>
 /* Aussehen wie eine iPhone-App: Systemschrift, iOS-Systemfarben, gruppierte Flächen */
@@ -171,7 +172,7 @@ const CODE = document.currentScript, R = window.REZEPTE || [], app = document.ge
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const schlicht = s => s.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")); // findet Hähnchen, Haehnchen und Hahnchen
-const MAX = 20, SPEICHER = "gut-gedeckt";
+const MAX = 20, SPEICHER = "gut-gedeckt"; // früherer Name der Seite, nicht ändern: daran hängen gespeicherte Haken und Einstellungen
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
 let S = { personen: {}, variante: {}, haken: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
@@ -304,12 +305,12 @@ function liste() {
 }
 function artSeite(art) { // eigene Unterseite, damit klar ist, dass man eine Ebene tiefer ist
   S.q = ""; const arten = jeArt(auswahl()), name = Object.keys(arten).find(a => artId(a) === art), rs = name ? arten[name].sort(abc) : [];
-  document.title = name || "Gut gedeckt"; S.von = location.hash; S.zufall = "";
+  document.title = name || "Rezepte"; S.von = location.hash; S.zufall = "";
   app.innerHTML = leiste(name || "", "") + `<main class="w unterseite">${name ? `<h1>${esc(name)}</h1><p class="tun">${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}${S.nurVeg ? ", nur vegetarisch" : ""}</p>${gitter(rs)}` : LEER}</main>`;
 }
 function bibliothek() {
-  document.title = "Gut gedeckt"; S.von = "#"; S.zufall = "";
-  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
+  document.title = "Rezepte"; S.von = "#"; S.zufall = "";
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Rezepte</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
   <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }

@@ -1,4 +1,4 @@
-# Rezept-Webseite „Gut gedeckt“
+# Rezepte
 
 Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (alle Rezepte). Läuft auf jedem kostenlosen Static-Hoster und per Doppelklick.
 
