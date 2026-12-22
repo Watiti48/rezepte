@@ -131,5 +131,90 @@ window.REZEPTE = [
   listen: [ { titel: "Hinweise", punkte: [
     "Wasser für den Reis: etwa 10–15 % weniger nehmen als auf der Packung angegeben.",
     "Salz erst am Ende probieren, Speck und Sojasauce sind schon salzig." ] } ]
+},
+{
+  id: "crepes",
+  titel: "Crêpes von der Crêpe-Platte",
+  arten: ["Französisch", "Süßes"],
+  kost: "vegetarisch",
+  neu: "2026-12-22",
+  personen: 3,
+  ergibt: [12, "Crêpes"],
+  minuten: 60,
+  zeiten: [["Teigruhe", "30 Min."], ["Pro Crêpe", "ca. 1,5 Min."]],
+  tags: ["süß", "herzhaft", "französisch", "Pfannkuchen", "Dessert", "Frühstück"],
+  tuch: "#d99a1f",
+  bild: { besteck: "gabel", lagen: [
+    { form: "crepes", farbe: "#f2bf62", x: 0, y: 0, r: 60, n: 3 },
+    { form: "scheiben", farbe: "#fff0b0", x: 30, y: 34, r: 24, n: 5 },
+    { form: "faeden", farbe: "#5a2a14", x: 0, y: 0, r: 52, n: 5 } ] },
+  zutaten: [
+    { id: "mehl", menge: 250, einheit: "g", name: "Weizenmehl", notiz: "Type 405" },
+    { id: "milch", menge: 500, einheit: "ml", name: "Milch" },
+    { id: "ei", menge: 3, name: "Ei", plural: "Eier" },
+    { id: "fett", menge: 50, einheit: "g", name: "Butter", notiz: "geschmolzen, plus etwas für die Platte" },
+    { id: "zucker", menge: 1, einheit: "EL", name: "Zucker", notiz: "für herzhafte Crêpes weglassen" },
+    { id: "salz", menge: 1, einheit: "Prise", name: "Salz" },
+    { id: "vanille", menge: 1, einheit: "Päckchen", name: "Vanillezucker", oder: { menge: 1, einheit: "EL", name: "Rum" }, optional: true }
+  ],
+  schritte: [
+    { titel: "Teig anrühren", text: "{mehl}, {zucker} und {salz} in eine Schüssel geben. {ei} und die Hälfte von {milch} dazu, glatt rühren. Erst dann die restliche Milch nach und nach unterrühren – so gibt es keine Klümpchen. Wer mag, gibt {vanille} oder Rum dazu." },
+    { titel: "Butter rein", text: "{fett} geschmolzen unterrühren. Das Fett sorgt dafür, dass die Crêpes nicht an der Platte kleben." },
+    { titel: "Ruhen lassen", text: "Teig abgedeckt ruhen lassen. Er soll am Ende so flüssig wie Sahne sein – sonst mit einem Schuss Milch verdünnen.", timer: 1800 },
+    { titel: "Platte vorheizen", text: "Crêpe-Platte auf ca. 200–220 °C bzw. hohe Stufe stellen und 5–10 Min. aufheizen. Vor dem ersten Crêpe dünn mit Butter oder Öl auf Küchenpapier einreiben.", timer: 600 },
+    { titel: "Teig verteilen", text: "Eine Kelle Teig (ca. 60–70 ml) in die Mitte gießen und sofort mit dem Teigverteiler (T-Holz) in kreisenden Bewegungen von innen nach außen dünn verstreichen. Teigverteiler vorher kurz in Wasser tauchen, dann klebt nichts." },
+    { titel: "Backen", text: "Backen, bis die Oberfläche matt ist und sich der Rand leicht goldbraun löst.", timer: 60 },
+    { titel: "Wenden", text: "Mit dem langen Crêpe-Wender unterfahren, wenden, 20–30 Sekunden fertig backen.", timer: 30 },
+    { titel: "Füllen", text: "Direkt auf der Platte belegen, zusammenklappen oder rollen. Fertige Crêpes bei 50 °C im Ofen warm halten." }
+  ],
+  listen: [
+    { titel: "Füllideen", punkte: [
+      "Süß: Nutella + Banane · Zimt & Zucker · Apfelmus · Zitronensaft + Zucker",
+      "Herzhaft (Teig ohne Zucker): Käse + Schinken · Spinat + Feta · Ei direkt auf der Platte aufschlagen" ] },
+    { titel: "Tipps", punkte: [
+      "Der erste Crêpe misslingt fast immer – er testet Temperatur und Teigmenge.",
+      "Crêpe reißt oder ist zu dick? Teig mit etwas Milch verdünnen.",
+      "Crêpe bleibt blass oder klebt? Platte ist zu kalt – länger vorheizen.",
+      "Crêpe wird schnell dunkel, bevor er verteilt ist? Hitze etwas runter.",
+      "Teig hält abgedeckt 1 Tag im Kühlschrank – vor dem Backen kurz durchrühren." ] }
+  ],
+  variante: {
+    schalter: "Vegan, ohne Ei",
+    kost: "vegan",
+    titel: "Vegane Crêpes von der Crêpe-Platte",
+    minuten: 75,
+    zeiten: [["Teigruhe", "45–60 Min."], ["Pro Crêpe", "ca. 1,5 Min."]],
+    bild: { besteck: "gabel", lagen: [
+      { form: "crepes", farbe: "#f0d08c", x: 0, y: 0, r: 60, n: 3 },
+      { form: "scheiben", farbe: "#fff0b0", x: 30, y: 34, r: 24, n: 5 },
+      { form: "punkte", farbe: "#a5552a", x: 0, y: 0, r: 50, n: 26 } ] },
+    zutaten: [
+      { id: "mehl", menge: 250, einheit: "g", name: "Weizenmehl" },
+      { id: "milch", menge: 550, einheit: "ml", name: "Hafer- oder Sojadrink", notiz: "nur ohne Ei, nicht vegan: Milch geht auch" },
+      { id: "fett", menge: 3, einheit: "EL", name: "neutrales Öl", notiz: "plus etwas für die Platte" },
+      { id: "staerke", menge: 1, einheit: "EL", name: "Speisestärke oder Kichererbsenmehl", notiz: "für mehr Bindung" },
+      { id: "zucker", menge: 1, einheit: "EL", name: "Zucker", notiz: "für herzhafte Crêpes weglassen" },
+      { id: "salz", menge: 1, einheit: "Prise", name: "Salz" },
+      { id: "backpulver", menge: 0.5, einheit: "TL", name: "Backpulver", notiz: "für etwas mehr Lockerheit", optional: true }
+    ],
+    schritte: [
+      { titel: "Teig anrühren", text: "{mehl}, {staerke}, {zucker}, {salz} und {backpulver} in eine Schüssel geben. Die Hälfte von {milch} dazu, glatt rühren. Erst dann den Rest nach und nach unterrühren – so gibt es keine Klümpchen." },
+      { titel: "Öl rein", text: "{fett} unterrühren. Das Öl sorgt dafür, dass die Crêpes nicht an der Platte kleben." },
+      { titel: "Länger ruhen lassen", text: "Teig abgedeckt mindestens 45–60 Minuten ruhen lassen. Ohne Ei bindet nur das Mehl: Je länger der Teig quillt, desto weniger reißen die Crêpes.", timer: 2700 },
+      { titel: "Platte vorheizen", text: "Crêpe-Platte auf ca. 200–220 °C bzw. hohe Stufe stellen und 5–10 Min. aufheizen. Vor dem ersten Crêpe besonders gut mit Öl auf Küchenpapier einfetten.", timer: 600 },
+      { titel: "Teig verteilen", text: "Eine Kelle Teig (ca. 60–70 ml) in die Mitte gießen und sofort mit dem Teigverteiler (T-Holz) in kreisenden Bewegungen von innen nach außen dünn verstreichen. Teigverteiler vorher kurz in Wasser tauchen, dann klebt nichts." },
+      { titel: "Backen", text: "Backen, bis die Oberfläche ganz trocken ist und sich der Rand deutlich löst. Ohne Ei ist der Teig weniger elastisch, zu frühes Wenden zerreißt ihn.", timer: 60 },
+      { titel: "Wenden", text: "Mit dem langen Crêpe-Wender unterfahren, wenden, 20–30 Sekunden fertig backen.", timer: 30 },
+      { titel: "Füllen", text: "Direkt auf der Platte belegen, zusammenklappen oder rollen. Fertige Crêpes bei 50 °C im Ofen warm halten." }
+    ],
+    listen: [
+      { titel: "Füllideen", punkte: ["Zimt & Zucker · Apfelmus · Banane · Zitronensaft + Zucker"] },
+      { titel: "Tipps", punkte: [
+        "Das Ergebnis ist etwas weicher und weniger elastisch als mit Ei, aber gut füllbar.",
+        "Der erste Crêpe misslingt fast immer – er testet Temperatur und Teigmenge.",
+        "Crêpe bleibt blass oder klebt? Platte ist zu kalt – länger vorheizen.",
+        "Crêpe wird schnell dunkel, bevor er verteilt ist? Hitze etwas runter." ] }
+    ]
+  }
 }
 ];
