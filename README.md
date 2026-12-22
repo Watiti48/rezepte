@@ -3,6 +3,7 @@
 Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (alle Rezepte). Läuft auf jedem kostenlosen Static-Hoster und per Doppelklick.
 
 `sw.js` macht die Seite offline nutzbar (Netz zuerst, sonst letzte Fassung). Aussehen wie eine iPhone-App: Systemschrift, iOS-Systemfarben, keine eigenen Schriftdateien.
+`icon/` und `manifest.webmanifest`: App-Icon und Name für den Home-Bildschirm.
 
 ## Neues Rezept hinzufügen
 1. `rezepte.js` frisch lesen und ein Objekt ans Ende von `window.REZEPTE` hängen. `index.html` bleibt unverändert.
