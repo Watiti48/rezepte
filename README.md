@@ -2,6 +2,8 @@
 
 Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (alle Rezepte). Läuft auf jedem kostenlosen Static-Hoster und per Doppelklick.
 
+`sw.js` macht die Seite offline nutzbar (Netz zuerst, sonst letzte Fassung). `schrift/` enthält die Schrift Outfit (OFL).
+
 ## Neues Rezept hinzufügen
 1. `rezepte.js` frisch lesen und ein Objekt ans Ende von `window.REZEPTE` hängen. `index.html` bleibt unverändert.
 2. `node pruefen.mjs` muss „in Ordnung“ melden.

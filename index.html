@@ -5,9 +5,9 @@
 <title>Gut gedeckt</title>
 <meta name="claude:search" content="Persönliche Rezeptbibliothek auf Deutsch. Rezepte nach Art sortiert durchsuchen, Personenzahl einstellen, auf vegan oder vegetarisch umschalten und im Kochmodus Schritt für Schritt mit Timern kochen. Ruhige helle und dunkle Ansicht mit gezeichneten Tellern, einer pro Person. Auch: Kochbuch, Rezeptesammlung.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="preload" href="schrift/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Outfit;src:url(schrift/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--karte:#f3f3f1;--ink:#1b1b1b;--leise:#62625e;--akz:#1b1b1b;--aufakz:#fff;--linie:#e2e2de;--titel:#1b1b1b;--metall:#b4bac0;--feld:#fff}
 :root[data-stil=dunkel]{color-scheme:dark;--bg:#141816;--karte:#232a26;--ink:#f1f5ee;--leise:#a4b1a7;--akz:#b9f03c;--aufakz:#141816;--linie:#333d37;--titel:#b9f03c;--metall:#eef1f4;--feld:#2c3530}
 *{box-sizing:border-box;min-width:0}
@@ -40,7 +40,8 @@ svg.teller{display:block;width:100%;height:auto;overflow:visible}
 /* Bibliothek */
 .kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:26px 20px}
 .kopf h1{font-size:clamp(34px,5vw,46px);color:var(--titel)}
-.suche{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--karte);padding:0 20px;font-size:18px}
+.sucht{display:flex;gap:10px;width:100%}.sucht .kn{flex:none;min-height:56px}
+.suche{flex:1;min-height:56px;border:0;border-radius:16px;background:var(--karte);padding:0 20px;font-size:18px}
 .suche::placeholder{color:var(--leise);opacity:1}
 .leiste{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px 26px}
 select{min-height:44px;border-radius:12px;border:0;background:var(--karte);padding:0 12px;font-size:16px;font-weight:600}
@@ -62,7 +63,8 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 .held{background:var(--karte)}
 [data-stil=dunkel] .held{background:radial-gradient(circle at 72% 40%,color-mix(in srgb,var(--t) 60%,#141816),#1a201d 70%)}
 .held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;padding-block:20px 34px;min-height:min(560px,74vh)}
-.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--feld);border-radius:12px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--feld);border-radius:12px;font-weight:600;text-decoration:none;}
+.oben{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .karte{background:var(--feld);border-radius:20px;padding:26px}
 .karte h1{font-size:clamp(32px,4.4vw,50px)}
 .karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0}
@@ -81,7 +83,8 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 [aria-checked=true] .hak~*{text-decoration:line-through;opacity:.65}
 .zut b{font-variant-numeric:tabular-nums}
 .zut small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
-.unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tun{margin:16px 0 0;color:var(--leise);font-size:16px}
+.unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding-block:0 24px}
 .steps li::before{content:counter(s);font:600 28px/1.1 Outfit,sans-serif;color:var(--akz)}
@@ -135,7 +138,7 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 
 @media(max-width:800px){
 .held .w{grid-template-columns:minmax(0,1fr);padding-block:14px 24px;gap:16px}
-.zur{margin-bottom:0}.kopfteil{display:contents}.zur{order:0;justify-self:start}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
+.oben{margin-bottom:0;order:0}.nurpc{display:none}.suche{font-size:16px;padding:0 14px}.sucht .kn{padding:0 16px}.kopfteil{display:contents}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
 .karte .kn{display:none}
 .inhalt{grid-template-columns:minmax(0,1fr);padding-block:32px 120px}
 .mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--linie)}
@@ -152,7 +155,8 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 <body>
 <div id="app"><p class="w">Rezepte werden geladen …</p></div>
 <div id="uhren" aria-live="polite"></div>
-<script src="rezepte.js"></script>
+<!-- Zeitstempel, damit der Browser nie eine alte Rezeptliste aus seinem Zwischenspeicher nimmt; sw.js lässt ihn beim Speichern weg -->
+<script>document.write(`<script src="rezepte.js?${Date.now()}"><\/script>`)</script>
 <script>
 {
 const R = window.REZEPTE || [], app = document.getElementById("app"), uhren = document.getElementById("uhren");
@@ -162,7 +166,7 @@ const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").
 const MAX = 20, SPEICHER = "gut-gedeckt";
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
-let S = { personen: {}, variante: {}, haken: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#" };
+let S = { personen: {}, variante: {}, haken: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
 S.q = "";
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
@@ -267,8 +271,17 @@ function karte(r) {
   return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
 const gitter = (titel, rs, zurueck) => `<div class="regalkopf">${zurueck ? `<a class="kn zwei" href="#" data-start>Alle Arten</a>` : ""}<h2>${esc(titel)}</h2></div><div class="gitter">${rs.map(karte).join("")}</div>`;
+const auswahl = () => R.filter(r => (!S.nurVeg || passtVeg(r)) && treffer(r) !== null);
+function vorschlag() { // aus dem, was gerade in der Bibliothek zu sehen ist, nie zweimal dasselbe hintereinander
+  const art = S.von.slice(1); let rs = auswahl();
+  if (!S.q.trim() && art) rs = rs.filter(r => fassung(r).arten.some(a => artId(a) === art));
+  if (rs.length > 1) rs = rs.filter(r => r.id !== S.zufall);
+  if (!rs.length) return;
+  S.zufall = rs[Math.floor(Math.random() * rs.length)].id;
+  location.hash = S.zufall;
+}
 function liste() {
-  const da = R.filter(r => (!S.nurVeg || passtVeg(r)) && treffer(r) !== null), { art } = ort(), ziel = document.getElementById("liste");
+  const da = auswahl(), { art } = ort(), ziel = document.getElementById("liste");
   const arten = {}; da.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r)));
   const namen = Object.keys(arten).sort((a, b) => a.localeCompare(b, "de"));
   const ordnen = rs => [...rs].sort({ schnell: (a, b) => fassung(a).minuten - fassung(b).minuten, neu: (a, b) => b.neu.localeCompare(a.neu) || abc(a, b) }[S.sort] || abc);
@@ -283,11 +296,15 @@ function liste() {
   }
 }
 function bibliothek() {
-  document.title = "Gut gedeckt"; S.von = location.hash || "#";
-  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"></header>
+  document.title = "Gut gedeckt"; S.von = location.hash || "#"; S.zufall = "";
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
   <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }
+
+/* ---------- Einkaufsliste: alles ohne Haken, Leitungswasser zählt nicht ---------- */
+const offen = r => fassung(r).zutaten.filter(z => !S.haken[r.id]?.[z.id] && !/^Wasser\b/.test(z.name));
+const einkauf = r => { const n = personen(r); return `${fassung(r).titel} (${n} ${n === 1 ? "Person" : "Personen"})\n` + offen(r).map(z => { const f = faktor(r), a = zeile(z.einheit || !z.menge ? z : { ...z, menge: Math.ceil(z.menge * f - 1e-9) / f }, f), /* ganze Eier kaufen */ zusatz = [z.oder && a.notiz.split(", ")[0], z.optional && "optional"].filter(Boolean).join(", "); return `- ${a.m} ${a.name}${zusatz ? ` (${zusatz})` : ""}`; }).join("\n"); };
 
 /* ---------- Rezeptseite ---------- */
 const nutzt = (v, s) => [...new Set([...s.text.matchAll(/\{([a-z]+)\}/g)].map(m => m[1]))].map(id => v.zutaten.find(z => z.id === id)).filter(Boolean);
@@ -299,12 +316,12 @@ function rezept(r) {
   const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
   const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
-  app.innerHTML = `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil"><a class="zur" href="${esc(S.von)}"${S.von === "#" ? " data-start" : ""}>Zurück</a>
+  app.innerHTML = `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil"><div class="oben"><a class="zur" href="${esc(S.von)}"${S.von === "#" ? " data-start" : ""}>Zurück</a>${S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : ""}</div>
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
   <div class="steuer">${zahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
   <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
-  <div class="unter"><button class="kn zwei" id="kopieren">Liste kopieren</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div></section>
+  <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter"><button class="kn zwei" id="teilen" ${offen(r).length ? "" : "disabled"}>Einkaufsliste ${navigator.share ? "teilen" : "kopieren"}</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div></section>
   <section><h2>Zubereitung</h2>${hinweis(r) ? `<p class="hinweis">${esc(hinweis(r))}</p>` : ""}<ol class="steps">${v.schritte.map(s => `<li><div><h3>${esc(s.titel)}</h3><p>${text(v, s, f)}</p>${s.timer ? `<p class="mengen">${dauer(s.timer)}</p>` : ""}</div></li>`).join("")}</ol>
   <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></section></main>
   <div class="mobil"><a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>`;
@@ -383,6 +400,7 @@ document.addEventListener("click", e => {
   if (d.plus) { const t = S.timer[d.plus]; if (t.pause != null) t.pause += 60000; else t.ende += 60000; sichern(); return ticken(); }
   if (d.pause) { const t = S.timer[d.pause]; if (t.pause != null) { t.ende = Date.now() + t.pause; delete t.pause; } else t.pause = t.ende - Date.now(); sichern(); return ticken(); }
   if (d.aus) { S.timer.splice(d.aus, 1); return r ? zeigen() : (sichern(), ticken()); }
+  if (b.id === "zufall") return vorschlag();
   if (b.id === "stil") { S.stil = stil() === "dunkel" ? "hell" : "dunkel"; sichern(); return faerben(); }
   if (b.id === "nurveg") { S.nurVeg = !S.nurVeg; R.forEach(x => { if (!fleischlos(x.kost)) delete S.variante[x.id]; }); return zeigen(); }
   if (b.id === "alles") { S.q = ""; S.nurVeg = false; history.pushState(null, "", "#"); return zeigen(); }
@@ -391,10 +409,10 @@ document.addEventListener("click", e => {
   if (b.id === "variante") { S.variante[r.id] = !inVariante(r); S.schritt[r.id] = 0; return zeigen(); }
   if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
   if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
-  if (b.id === "kopieren") {
-    const v = fassung(r), n = personen(r), text = `${v.titel} (${n} ${n === 1 ? "Person" : "Personen"})\n` + v.zutaten.map(z => { const a = zeile(z, faktor(r)); return `- ${a.m} ${a.name}${a.notiz ? ` (${a.notiz})` : ""}`; }).join("\n");
-    const sagen = t => { b.textContent = t; setTimeout(() => b.textContent = "Liste kopieren", 2000); };
-    return void (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => sagen("Kopiert"), () => sagen("Kopieren nicht erlaubt"));
+  if (b.id === "teilen") {
+    const text = einkauf(r), alt = b.textContent, sagen = t => { b.textContent = t; setTimeout(() => b.textContent = alt, 2000); };
+    const kopieren = () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => sagen("Kopiert"), () => sagen("Kopieren nicht erlaubt"));
+    return void (navigator.share ? navigator.share({ text }).catch(e => e.name === "AbortError" || kopieren()) : kopieren());
   }
   if (d.schritt) { S.schritt[r.id] = +d.schritt; return zeigen(); }
   if (b.id === "vor") return gehe(-1);
@@ -420,6 +438,13 @@ document.addEventListener("touchend", e => {
 document.addEventListener("visibilitychange", () => { if (ort().k) wachbleiben(true); });
 addEventListener("hashchange", zeigen);
 addEventListener("popstate", () => { if (location.hash !== letzte) zeigen(); });
+
+/* Offline: siehe sw.js. Fotos schon beim ersten Besuch mitnehmen */
+if ("serviceWorker" in navigator && self === top && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
+    for (const f of R.flatMap(r => [r.foto, r.variante?.foto]).filter(Boolean)) if (!await caches.match(f)) await (await caches.open("gut-gedeckt")).add(f);
+  }).catch(() => {});
+}
 
 /* Auf claude.ai lädt eine neue Fassung offene Seiten neu: Stand übernehmen */
 const hot = window.claude?.hot;
