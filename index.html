@@ -38,6 +38,9 @@ a{color:inherit}
 .zahl{display:inline-flex;align-items:center;background:var(--fuell);border-radius:22px;font-weight:600}
 .zahl button{width:46px;height:44px;font-size:24px;font-weight:400;line-height:1;border-radius:22px;color:var(--akz)}
 .zahl button:disabled{color:var(--leise);opacity:.5}
+.daumen{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.daumen.runter{transform:rotate(180deg) scaleX(-1)}
+.zahl.wahl button{display:grid;place-items:center;color:var(--leise)}.zahl.wahl [aria-pressed=true]{color:var(--akz)}[aria-pressed=true] .daumen,.meine .daumen{fill:currentColor}
+.meine{display:inline-block;vertical-align:-1px;color:var(--leise)}.meine .daumen{width:16px;height:16px}
 .zahl output{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
 svg.teller{display:block;width:100%;height:auto;overflow:visible}
 
@@ -178,7 +181,7 @@ const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").
 const MAX = 20, SPEICHER = "gut-gedeckt"; // früherer Name der Seite, nicht ändern: daran hängen gespeicherte Haken und Einstellungen
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
-let S = { personen: {}, variante: {}, haken: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
+let S = { personen: {}, variante: {}, haken: {}, stimme: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
 S.q = "";
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
@@ -196,6 +199,12 @@ const fleischlos = k => k === "vegetarisch" || k === "vegan";
 const inVariante = r => !!r.variante && (S.variante[r.id] ?? (S.nurVeg && !fleischlos(r.kost)));
 const fassung = r => inVariante(r) ? { ...r, foto: null, ...r.variante } : r; // Foto der Basis nie für die Variante zeigen
 const personen = r => S.personen[r.id] || r.personen;
+
+/* ---------- Daumen: 1 = gut, -1 = schlecht, eine Stimme je Rezept und Gerät ---------- */
+const stimme = r => S.stimme[r.id] || 0;
+const abstimmen = (r, wert) => { if (stimme(r) === wert) delete S.stimme[r.id]; else S.stimme[r.id] = wert; }; // einzige Stelle, an der sich eine Stimme ändert: hier ließe sich ein gemeinsamer Zähler anschließen
+const daumen = runter => `<svg class="daumen${runter ? " runter" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v10H4.5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4.5 11zM7 11l4-8.5a2.7 2.7 0 0 1 2.7 2.7V9h5a2 2 0 0 1 2 2.3l-1.2 8a2 2 0 0 1-2 1.7H7"/></svg>`;
+const wahl = r => `<div class="zahl wahl" role="group" aria-label="Wie findest du das Rezept?">${[["hoch", 1, "Gefällt mir"], ["runter", -1, "Gefällt mir nicht"]].map(([id, w, t]) => `<button id="${id}" data-stimme="${w}" aria-pressed="${stimme(r) === w}" aria-label="${t}" title="${t}">${daumen(w < 0)}</button>`).join("")}</div>`;
 
 /* ---------- Mengen ---------- */
 const komma = n => String(Math.round(n * 100) / 100).replace(".", ",");
@@ -280,7 +289,7 @@ function karte(r) {
   const v = fassung(r), t = treffer(r);
   const kost = { vegan: "Vegan", vegetarisch: "Vegetarisch" }[v.kost];
   const auch = r.variante && !inVariante(r) ? `auch ${r.variante.kost}` : "";
-  return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
+  return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}${stimme(r) ? ` <span class="meine" role="img" aria-label="${stimme(r) > 0 ? "gefällt dir" : "gefällt dir nicht"}">${daumen(stimme(r) < 0)}</span>` : ""}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
 const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
 const HAUS = `<a class="zur" href="#" data-start aria-label="Startseite" title="Startseite"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg></a>`;
@@ -297,7 +306,7 @@ function vorschlag() { // aus dem, was gerade in der Bibliothek zu sehen ist, ni
 }
 function liste() {
   const da = auswahl(), ziel = document.getElementById("liste"), arten = jeArt(da), namen = Object.keys(arten).sort((a, b) => a.localeCompare(b, "de"));
-  const ordnen = rs => [...rs].sort({ schnell: (a, b) => fassung(a).minuten - fassung(b).minuten, neu: (a, b) => b.neu.localeCompare(a.neu) || abc(a, b) }[S.sort] || abc);
+  const ordnen = rs => [...rs].sort({ beste: (a, b) => stimme(b) - stimme(a) || abc(a, b), schnell: (a, b) => fassung(a).minuten - fassung(b).minuten, neu: (a, b) => b.neu.localeCompare(a.neu) || abc(a, b) }[S.sort] || abc);
   if (!da.length) ziel.innerHTML = LEER;
   else if (S.q.trim()) ziel.innerHTML = `<div class="regalkopf"><h2>${da.length} Treffer</h2><button class="zur" id="sucheweg">Suche löschen</button></div>` + gitter(ordnen(da));
   else if (S.sort !== "art") ziel.innerHTML = gitter(ordnen(da));
@@ -314,7 +323,7 @@ function artSeite(art) { // eigene Unterseite, damit klar ist, dass man eine Ebe
 function bibliothek() {
   document.title = "Rezepte"; S.von = "#"; S.zufall = "";
   app.innerHTML = `<div class="w"><header class="kopf"><h1>Rezepte</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
-  <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
+  <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["beste", "Beste zuerst"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }
 
@@ -334,7 +343,7 @@ function rezept(r) {
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
   app.innerHTML = leiste(v.titel, S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : "") + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
-  <div class="steuer">${zahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
+  <div class="steuer">${zahl(r)}${wahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
   <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
   <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter"><button class="kn zwei" id="teilen" ${offen(r).length ? "" : "disabled"}>Einkaufsliste ${navigator.share ? "teilen" : "kopieren"}</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div></section>
@@ -447,6 +456,7 @@ document.addEventListener("click", e => {
   if (b.id === "alles") { S.q = ""; S.nurVeg = false; history.pushState(null, "", "#"); return zeigen(); }
   if (!r) return;
   if (b.id === "mehr" || b.id === "weniger") { S.personen[r.id] = Math.min(MAX, Math.max(1, personen(r) + (b.id === "mehr" ? 1 : -1))); return zeigen(); }
+  if (d.stimme) { abstimmen(r, +d.stimme); return zeigen(); }
   if (b.id === "variante") { S.variante[r.id] = !inVariante(r); S.schritt[r.id] = 0; return zeigen(); }
   if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
   if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
