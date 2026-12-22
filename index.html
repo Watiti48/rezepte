@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gut gedeckt</title>
+<meta name="claude:search" content="Persönliche Rezeptbibliothek auf Deutsch. Rezepte nach Art sortiert durchsuchen, Personenzahl einstellen, auf vegan oder vegetarisch umschalten und im Kochmodus Schritt für Schritt mit Timern kochen. Ruhige helle und dunkle Ansicht mit gezeichneten Tellern, einer pro Person. Auch: Kochbuch, Rezeptesammlung.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--karte:#f3f3f1;--ink:#1b1b1b;--leise:#62625e;--akz:#1b1b1b;--aufakz:#fff;--linie:#e2e2de;--titel:#1b1b1b;--metall:#b4bac0;--feld:#fff}
+:root[data-stil=dunkel]{color-scheme:dark;--bg:#141816;--karte:#232a26;--ink:#f1f5ee;--leise:#a4b1a7;--akz:#b9f03c;--aufakz:#141816;--linie:#333d37;--titel:#b9f03c;--metall:#eef1f4;--feld:#2c3530}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--akz);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Knöpfe und Schalter */
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;background:var(--akz);color:var(--aufakz);font-weight:700;text-decoration:none}
+.kn.zwei{background:var(--karte);color:var(--ink)}
+.kn:disabled{opacity:.4;cursor:default}
+.schalter{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:700;text-align:start}
+.schalter i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--leise);position:relative;transition:background .2s}
+.schalter i::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.schalter[aria-checked=true] i{background:#2c8a45}.schalter[aria-checked=true] i::after{left:25px}
+.zahl{display:inline-flex;align-items:center;background:var(--karte);border-radius:14px;font-weight:700}
+.zahl button{width:48px;height:48px;font-size:26px;line-height:1;border-radius:14px}
+.zahl button:disabled{opacity:.3}
+.zahl output{min-width:92px;text-align:center}
+
+svg.teller{display:block;width:100%;height:auto;overflow:visible}
+
+/* Bibliothek */
+.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:26px 20px}
+.kopf h1{font-size:clamp(34px,5vw,46px);color:var(--titel)}
+.suche{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--karte);padding:0 20px;font-size:18px}
+.suche::placeholder{color:var(--leise);opacity:1}
+.leiste{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px 26px}
+select{min-height:44px;border-radius:12px;border:0;background:var(--karte);padding:0 12px;font-size:16px;font-weight:600}
+#liste{padding-bottom:70px}
+.regalkopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}.regalkopf h2{font-size:32px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px}
+.gitter.arten{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),230px),1fr));gap:22px 14px}
+.rez{display:block;text-decoration:none}
+.rez .bild{display:block;background:var(--karte);border-radius:20px;padding:9% 15%;overflow:hidden}
+.rez svg{transition:transform .25s}.rez:hover svg{transform:scale(1.04)}
+[data-stil=dunkel] .rez .bild{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--t) 75%,#141816),#1d2420 78%)}
+.rez .bild.foto{padding:0;aspect-ratio:1.28}.foto img,.tisch img{display:block;width:100%;height:100%;object-fit:cover}.tisch img{border-radius:24px}
+.rez h3{font-size:22px;margin:12px 2px 0}
+.rez p{margin:3px 2px 0;font-size:16px;color:var(--leise)}
+.rez p.treffer{color:var(--ink);font-weight:600}
+.leer{padding:50px 0 90px;max-width:36em}.leer h2{font-size:32px;margin-bottom:10px}
+
+/* Rezept */
+.held{background:var(--karte)}
+[data-stil=dunkel] .held{background:radial-gradient(circle at 72% 40%,color-mix(in srgb,var(--t) 60%,#141816),#1a201d 70%)}
+.held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;padding-block:20px 34px;min-height:min(560px,74vh)}
+.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--feld);border-radius:12px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.karte{background:var(--feld);border-radius:20px;padding:26px}
+.karte h1{font-size:clamp(32px,4.4vw,50px)}
+.karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0}
+.karte dt{font-size:15px;color:var(--leise)}.karte dd{margin:0;font-weight:700;font-size:19px}
+.steuer{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
+.tisch{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;width:100%;max-width:520px;aspect-ratio:1.12;margin:auto}
+.tisch>svg.teller{width:var(--b)}
+.inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:44px 60px;padding-block:44px 80px;align-items:start}
+.inhalt h2{font-size:32px;margin-bottom:14px}
+.zut h3{font-size:19px;margin:20px 0 4px;color:var(--akz)}
+.zut ul{list-style:none;margin:0;padding:0}
+.zut li button{display:grid;grid-template-columns:26px 92px minmax(0,1fr);gap:10px;align-items:start;width:100%;min-height:46px;padding:10px 0;border-bottom:1px solid var(--linie);text-align:start}
+.hak{width:24px;height:24px;border-radius:7px;border:2px solid var(--akz);display:grid;place-items:center;margin-top:1px}
+.hak svg{width:16px;opacity:0}
+[aria-checked=true] .hak{background:var(--akz)}[aria-checked=true] .hak svg{opacity:1}
+[aria-checked=true] .hak~*{text-decoration:line-through;opacity:.65}
+.zut b{font-variant-numeric:tabular-nums}
+.zut small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
+.unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding-block:0 24px}
+.steps li::before{content:counter(s);font:600 28px/1.1 Outfit,sans-serif;color:var(--akz)}
+.steps h3{font-size:23px;margin-bottom:5px}
+.steps p{margin:0;max-width:62ch}
+.mengen{color:var(--leise);font-weight:600;font-size:15px;margin-top:5px!important}
+.hinweis{background:var(--karte);border-radius:14px;padding:16px 18px;margin:0 0 24px;font-weight:600}
+.tipps{margin-top:18px;display:grid;gap:26px}.tipps h2{font-size:26px;margin-bottom:6px}
+.tipps ul{margin:0;padding-left:20px}.tipps li{margin-block:6px;max-width:62ch}
+.mobil{display:none}
+
+/* Kochmodus */
+.koch{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
+.koch header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px max(16px,3vw)}
+.koch header strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.koch .zahl button{width:44px;height:44px}
+.balken{display:flex;gap:5px;padding:0 max(16px,3vw)}
+.balken button{flex:1;height:32px;display:grid;align-items:center}
+.balken button::after{content:"";height:9px;border-radius:5px;background:var(--linie)}
+.balken .da::after{background:var(--akz)}
+.koch main{flex:1;overflow:auto;padding:22px max(16px,3vw) calc(22px + var(--dock,0px))}
+.schritt{min-height:100%;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 56px;align-content:center;align-items:center}
+.schritt.solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.schritt h2{font-size:clamp(34px,5.4vw,60px);margin:4px 0 16px;color:var(--akz)}
+.schritt .txt{font-size:clamp(21px,2.4vw,28px);line-height:1.42;margin:0}
+.schritt .nr{font-weight:700;margin:0}
+.schritt .kn{margin-top:24px;font-size:19px;min-height:56px}
+.brauch{background:var(--karte);border-radius:18px;padding:20px 24px}
+.brauch h3{font-size:20px;margin-bottom:6px}
+.brauch ul{margin:0;padding:0;list-style:none}
+.brauch li{display:flex;gap:14px;padding:9px 0;font-size:19px;line-height:1.3}
+.brauch li+li{border-top:1px solid var(--linie)}
+.brauch b{flex:0 0 88px}
+.brauch small{color:var(--leise);font-size:15px;display:block}
+.koch footer{display:flex;gap:12px;padding:12px max(16px,3vw) max(16px,env(safe-area-inset-bottom,0px))}
+.koch footer .kn{flex:1;min-height:60px;font-size:19px}.koch footer .kn:last-child{flex:2}
+
+/* Laufende Timer */
+#uhren{position:fixed;z-index:9;left:0;right:0;bottom:92px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-inline:16px;pointer-events:none}
+.uhr{pointer-events:auto;display:flex;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding-left:16px;font-weight:600;gap:8px;max-width:100%}
+.uhr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uhr b{font-size:21px;font-variant-numeric:tabular-nums}
+.uhr button{flex:none;white-space:nowrap;min-height:48px;padding:0 13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.iph{margin-top:18px;max-width:560px}.iph summary{min-height:44px;font-weight:600;cursor:pointer}.iph .kn{margin:4px 0 10px;font-size:17px;min-height:48px}.iph p{margin:0;font-size:16px}
+.gross{display:inline-block;margin-top:22px;padding:16px 24px 8px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.gross b{display:block;font:600 clamp(60px,9vw,92px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.gross button{min-height:52px;padding-right:22px;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.gross.um{background:#ffc93c;color:#1b1b1b}
+.uhr.um{background:#ffc93c;color:#1b1b1b;animation:puls .7s infinite alternate}
+@keyframes puls{to{transform:scale(1.04)}}
+
+@media(max-width:800px){
+.held .w{grid-template-columns:minmax(0,1fr);padding-block:14px 24px;gap:16px}
+.zur{margin-bottom:0}.kopfteil{display:contents}.zur{order:0;justify-self:start}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
+.karte .kn{display:none}
+.inhalt{grid-template-columns:minmax(0,1fr);padding-block:32px 120px}
+.mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--linie)}
+.mobil .kn{width:100%;min-height:54px;font-size:19px}
+.schritt,.schritt.solo{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px}
+.koch header strong{display:none}
+.kopf{padding-block:18px 14px}.arten h3{font-size:19px;margin-top:9px}
+.brauch li{font-size:18px}
+.uhr [data-plus]{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p class="w">Rezepte werden geladen …</p></div>
+<div id="uhren" aria-live="polite"></div>
+<script src="rezepte.js"></script>
+<script>
+{
+const R = window.REZEPTE || [], app = document.getElementById("app"), uhren = document.getElementById("uhren");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const schlicht = s => s.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")); // findet Hähnchen, Haehnchen und Hahnchen
+const MAX = 20, SPEICHER = "gut-gedeckt";
+
+/* ---------- Zustand: bleibt auf diesem Gerät ---------- */
+let S = { personen: {}, variante: {}, haken: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#" };
+try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
+S.q = "";
+const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
+
+/* ---------- Hell oder dunkel: eigene Wahl, sonst wie das Gerät ---------- */
+const nacht = matchMedia("(prefers-color-scheme: dark)"), wurzel = document.documentElement;
+const stil = () => S.stil || { dark: "dunkel", light: "hell" }[wurzel.dataset.theme] || (nacht.matches ? "dunkel" : "hell");
+const faerben = () => { if (wurzel.dataset.stil !== stil()) wurzel.dataset.stil = stil(); const b = document.getElementById("stil"); if (b) b.setAttribute("aria-checked", stil() === "dunkel"); };
+faerben();
+nacht.addEventListener("change", faerben);
+new MutationObserver(faerben).observe(wurzel, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- Rezept in gewählter Fassung ---------- */
+const fleischlos = k => k === "vegetarisch" || k === "vegan";
+const inVariante = r => !!r.variante && (S.variante[r.id] ?? (S.nurVeg && !fleischlos(r.kost)));
+const fassung = r => inVariante(r) ? { ...r, foto: null, ...r.variante } : r; // Foto der Basis nie für die Variante zeigen
+const personen = r => S.personen[r.id] || r.personen;
+
+/* ---------- Mengen ---------- */
+const komma = n => String(Math.round(n * 100) / 100).replace(".", ",");
+const BRUCH = [[0, ""], [.25, "¼"], [1 / 3, "⅓"], [.5, "½"], [2 / 3, "⅔"], [.75, "¾"], [1, ""]];
+function bruch(n) {
+  let g = Math.floor(n + 1e-9), rest = n - g;
+  const b = BRUCH.reduce((a, x) => Math.abs(x[0] - rest) < Math.abs(a[0] - rest) ? x : a);
+  if (b[0] === 1) g++;
+  if (!g && !b[1]) return "¼";
+  return (g || "") + b[1];
+}
+function menge(z, f) {
+  if (z.menge == null) return { m: "", name: z.name };
+  let n = z.menge * f, e = z.einheit || "", name = z.name;
+  if (e === "g" || e === "ml") {
+    n = n >= 50 ? Math.round(n / 5) * 5 : Math.max(1, Math.round(n));
+    return { m: n >= 1000 ? komma(n / 1000) + (e === "g" ? " kg" : " l") : n + " " + e, name };
+  }
+  if (e === "Prise") { n = Math.max(1, Math.round(n)); return { m: n + (n > 1 ? " Prisen" : " Prise"), name }; }
+  if (e === "TL" && n >= 3 && Math.abs(n / 1.5 - Math.round(n / 1.5)) < .01) { n /= 3; e = "EL"; }
+  if (!e) { n = Math.max(.5, Math.round(n * 2) / 2); if (n > 1 && z.plural) name = z.plural; }
+  return { m: (bruch(n) + " " + e).trim(), name };
+}
+function zeile(z, f) {
+  const a = menge(z, f), notiz = [];
+  if (z.oder) { const o = menge(z.oder, f); notiz.push(`oder ${o.m} ${o.name}`); }
+  if (z.notiz) notiz.push(z.notiz);
+  if (z.optional) notiz.push("optional");
+  return { ...a, notiz: notiz.join(", ") };
+}
+const faktor = r => personen(r) / r.personen;
+const dauer = s => s < 60 ? s + " Sek." : (s % 60 ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : s / 60) + " Min.";
+
+/* ---------- Gezeichnete Teller ---------- */
+function teller(bild, samen) {
+  let h = 7; for (const c of samen) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const z = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const streu = (l, i) => { const w = i * 2.4 + z() * .5, d = l.r * Math.sqrt((i + .5) / l.n); return [l.x + Math.cos(w) * d, l.y + Math.sin(w) * d]; };
+  const viele = (l, f) => Array.from({ length: l.n }, (_, i) => { const [x, y] = streu(l, i); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(z() * 360) | 0})">${f(i)}</g>`; }).join("");
+  const F = {
+    reis: l => `<circle cx="${l.x + 3}" cy="${l.y + 4}" r="${l.r}" fill="#00000020"/><circle cx="${l.x}" cy="${l.y}" r="${l.r}" fill="${l.farbe}"/>` +
+      viele({ ...l, r: l.r - 5, n: 46 }, i => `<rect x="-4" y="-1.5" width="8" height="3.2" rx="1.6" fill="${i % 3 ? "#e9dcc3" : "#fff"}"/>`),
+    sauce: l => `<path transform="translate(${l.x} ${l.y}) scale(${l.r / 50})" d="M-48-6C-50-38-20-52 8-47 40-42 54-18 48 10 43 40 14 52-14 47-40 42-47 20-48-6Z" fill="${l.farbe}"/><path transform="translate(${l.x} ${l.y}) scale(${l.r / 50})" d="M-36-14C-32-32-14-39 4-37" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`,
+    stuecke: l => viele(l, () => `<path d="M-12-6C-9-14 8-13 12-6 15 3 10 12 0 12-11 12-15 3-12-6Z" fill="#00000030" transform="translate(2 3)"/><path d="M-12-6C-9-14 8-13 12-6 15 3 10 12 0 12-11 12-15 3-12-6Z" fill="${l.farbe}"/><path d="M-7-5C-4-9 3-9 6-6" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" fill="none"/>`),
+    ringe: l => viele(l, () => `<circle r="5" fill="#dff2c4" stroke="${l.farbe}" stroke-width="3"/>`),
+    punkte: l => viele(l, () => `<ellipse rx="2.7" ry="1.6" fill="${l.farbe}"/>`),
+    crepes: l => Array.from({ length: l.n }, (_, i) => `<g transform="translate(${l.x} ${l.y}) rotate(${-38 + i * 38}) translate(0 ${-l.r * .95})"><path d="M0 116C-18 88-42 50-48 22-30 4 30 4 48 22 42 50 18 88 0 116Z" fill="#00000026" transform="translate(3 4)"/><path d="M0 116C-18 88-42 50-48 22-30 4 30 4 48 22 42 50 18 88 0 116Z" fill="${l.farbe}"/><path d="M-48 22C-30 4 30 4 48 22 30 13-30 13-48 22Z" fill="#fff" fill-opacity=".45"/><path d="M0 110C2 76 8 46 16 17" stroke="#a5642a" stroke-opacity=".45" stroke-width="2.5" fill="none"/>` +
+      [[-20, 34, 6], [4, 30, 4], [28, 32, 5], [-8, 56, 5], [16, 58, 4], [-2, 80, 3]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#c07a2c" fill-opacity=".5"/>`).join("") + `</g>`).join(""),
+    scheiben: l => viele(l, () => `<circle r="10" cx="1.5" cy="2" fill="#0000002b"/><circle r="10" fill="${l.farbe}" stroke="#e8cb68" stroke-width="1.6"/><path d="M0-3.5V3.5M-3 2 3-2M-3-2 3 2" stroke="#b98d3c" stroke-width="1.3"/>`),
+    faeden: l => `<path d="M${l.x - l.r} ${l.y - 12}` + Array.from({ length: l.n * 2 }, (_, i) => `Q${l.x - l.r + (i + .5) * l.r / l.n} ${l.y + (i % 2 ? 42 : -48)} ${l.x - l.r + (i + 1) * l.r / l.n} ${l.y - 4}`).join("") + `" fill="none" stroke="${l.farbe}" stroke-width="4" stroke-linecap="round"/>`,
+    ei: l => viele(l, () => `<path d="M-13-3C-12-12 2-13 8-9 17-6 14 8 6 10-4 14-15 8-13-3Z" fill="#fff"/><path d="M-9-2C-7-8 5-8 8-3 10 5-2 9-7 5-10 3-10 0-9-2Z" fill="${l.farbe}"/>`),
+    speck: l => viele(l, () => `<path d="M-15-5C-8-10-3 0 4-5 8-8 12-7 15-4V5C10 1 8 3 4 5-3 9-8 0-15 5Z" fill="#0000002e" transform="translate(2 3)"/><path d="M-15-5C-8-10-3 0 4-5 8-8 12-7 15-4V5C10 1 8 3 4 5-3 9-8 0-15 5Z" fill="${l.farbe}"/><path d="M-14 0C-7-5-3 4 4 0 8-3 11-2 14 0" stroke="#f6c3a4" stroke-width="2.6" fill="none"/>`),
+    blaetter: l => viele(l, () => `<path d="M0-12C9-5 8 6 0 12-8 6-9-5 0-12Z" fill="${l.farbe}"/><path d="M0-9V9" stroke="#fff" stroke-opacity=".4" stroke-width="1.4"/>`)
+  };
+  const besteck = bild.besteck === "staebchen"
+    ? `<g fill="none" stroke-linecap="round"><path d="M118-84 109 92M131-84 121 92" stroke="#00000030" stroke-width="6" transform="translate(4 4)"/><path d="M118-84 109 92M131-84 121 92" stroke="#5b2415" stroke-width="6"/><path d="M118-84 116.500-54M131-84 129.300-54" stroke="#ffc93c" stroke-width="6"/></g>`
+    : `<g><path d="M112-82v34c0 9 5 13 9 14l-2 120a5 5 0 0 0 10 0l-2-120c4-1 9-5 9-14v-34h-4v30h-5v-30h-5v30h-5v-30Z" fill="#00000030" transform="translate(4 4)"/><path d="M112-82v34c0 9 5 13 9 14l-2 120a5 5 0 0 0 10 0l-2-120c4-1 9-5 9-14v-34h-4v30h-5v-30h-5v30h-5v-30Z" fill="var(--metall)"/></g>`;
+  return `<svg class="teller" viewBox="-104 -104 248 212" aria-hidden="true"><circle cx="6" cy="8" r="98" fill="#00000030"/><circle r="98" fill="#fff"/><path d="M-92-22A94 94 0 0 1-20-92" fill="none" stroke="#dfe6ea" stroke-width="3" stroke-linecap="round"/><circle r="76" fill="#e6ebee"/><circle cx="2" cy="2.500" r="74" fill="#f7f9fa"/>${bild.lagen.map(l => F[l.form] ? F[l.form](l) : "").join("")}${besteck}</svg>`;
+}
+
+/* ---------- Bibliothek ---------- */
+const HAK = `<span class="hak"><svg viewBox="0 0 16 16" fill="none" stroke="var(--aufakz)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.500 3.500 3.500L13 4.500"/></svg></span>`;
+const schalter = (id, an, text) => `<button class="schalter" role="switch" id="${id}" aria-checked="${an}"><i></i>${esc(text)}</button>`;
+const zahl = r => { const n = personen(r); return `<div class="zahl" role="group" aria-label="Personen"><button id="weniger" aria-label="Eine Person weniger" ${n <= 1 ? "disabled" : ""}>−</button><output>${n} ${n === 1 ? "Person" : "Personen"}</output><button id="mehr" aria-label="Eine Person mehr" ${n >= MAX ? "disabled" : ""}>+</button></div>`; };
+const passtVeg = r => fleischlos(r.kost) || fleischlos(r.variante?.kost);
+
+function treffer(r) {
+  const worte = schlicht(S.q).split(/\s+/).filter(Boolean);
+  if (!worte.length) return "";
+  const v = r.variante || {}, kopf = norm([r.titel, v.titel, r.kost, v.kost, v.schalter, ...r.arten, ...(r.tags || [])].filter(Boolean).join(" "));
+  const zut = [...new Set([...r.zutaten, ...(v.zutaten || [])].flatMap(z => [z.name, z.oder?.name]).filter(Boolean))], gefunden = new Set();
+  for (const w of worte) {
+    const z = zut.find(n => norm(n).includes(w));
+    if (!kopf.includes(w)) { if (!z) return null; gefunden.add(z); }
+  }
+  return [...gefunden].join(", ");
+}
+const abc = (a, b) => fassung(a).titel.localeCompare(fassung(b).titel, "de");
+const bild = (v, id) => v.foto ? `<span class="bild foto"><img src="${esc(v.foto)}" alt="" loading="lazy"></span>` : `<span class="bild">${teller(v.bild, id)}</span>`;
+const artId = a => "art-" + schlicht(a).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function karte(r) {
+  const v = fassung(r), t = treffer(r);
+  const kost = { vegan: "Vegan", vegetarisch: "Vegetarisch" }[v.kost];
+  const auch = r.variante && !inVariante(r) ? `auch ${r.variante.kost}` : "";
+  return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
+}
+const gitter = (titel, rs, zurueck) => `<div class="regalkopf">${zurueck ? `<a class="kn zwei" href="#" data-start>Alle Arten</a>` : ""}<h2>${esc(titel)}</h2></div><div class="gitter">${rs.map(karte).join("")}</div>`;
+function liste() {
+  const da = R.filter(r => (!S.nurVeg || passtVeg(r)) && treffer(r) !== null), { art } = ort(), ziel = document.getElementById("liste");
+  const arten = {}; da.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r)));
+  const namen = Object.keys(arten).sort((a, b) => a.localeCompare(b, "de"));
+  const ordnen = rs => [...rs].sort({ schnell: (a, b) => fassung(a).minuten - fassung(b).minuten, neu: (a, b) => b.neu.localeCompare(a.neu) || abc(a, b) }[S.sort] || abc);
+  const offen = art && namen.find(a => artId(a) === art);
+  if (!da.length || (art && !offen && !S.q)) ziel.innerHTML = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
+  else if (S.q.trim()) ziel.innerHTML = gitter(da.length === 1 ? "1 Treffer" : da.length + " Treffer", ordnen(da));
+  else if (offen) ziel.innerHTML = gitter(offen, ordnen(arten[offen]), true);
+  else if (S.sort !== "art") ziel.innerHTML = gitter({ az: "Von A bis Z", schnell: "Schnellste zuerst", neu: "Neueste zuerst" }[S.sort], ordnen(da));
+  else {
+    const benutzt = new Set(); // möglichst je Art ein anderer Teller
+    ziel.innerHTML = `<div class="gitter arten">${namen.map(a => { const rs = arten[a], r = rs.find(x => !benutzt.has(x.id)) || rs[0]; benutzt.add(r.id); return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${artId(a)}">${bild(fassung(r), r.id)}<h3>${esc(a)}</h3><p>${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}</p></a>`; }).join("")}</div>`;
+  }
+}
+function bibliothek() {
+  document.title = "Gut gedeckt"; S.von = location.hash || "#";
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"></header>
+  <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
+  liste();
+}
+
+/* ---------- Rezeptseite ---------- */
+const nutzt = (v, s) => [...new Set([...s.text.matchAll(/\{([a-z]+)\}/g)].map(m => m[1]))].map(id => v.zutaten.find(z => z.id === id)).filter(Boolean);
+const text = (v, s, f) => esc(s.text).replace(/\{([a-z]+)\}/g, (_, id) => { const z = v.zutaten.find(x => x.id === id); if (!z) return ""; const a = menge(z, f); return `<b>${esc(`${a.m} ${a.name}`.trim())}</b>${z.optional ? " (optional)" : ""}`; });
+const hinweis = r => r.mehr && personen(r) >= r.mehr.ab ? r.mehr.text : "";
+function rezept(r) {
+  const v = fassung(r), n = personen(r), f = faktor(r), haken = S.haken[r.id] || {};
+  document.title = v.titel;
+  const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
+  const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
+  const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
+  app.innerHTML = `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil"><a class="zur" href="${esc(S.von)}"${S.von === "#" ? " data-start" : ""}>Zurück</a>
+  <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
+  <div class="steuer">${zahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
+  ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
+  <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
+  <div class="unter"><button class="kn zwei" id="kopieren">Liste kopieren</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div></section>
+  <section><h2>Zubereitung</h2>${hinweis(r) ? `<p class="hinweis">${esc(hinweis(r))}</p>` : ""}<ol class="steps">${v.schritte.map(s => `<li><div><h3>${esc(s.titel)}</h3><p>${text(v, s, f)}</p>${s.timer ? `<p class="mengen">${dauer(s.timer)}</p>` : ""}</div></li>`).join("")}</ol>
+  <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></section></main>
+  <div class="mobil"><a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>`;
+}
+
+/* ---------- Kochmodus ---------- */
+function kochen(r) {
+  const v = fassung(r), f = faktor(r), n = v.schritte.length, i = Math.min(S.schritt[r.id] || 0, n - 1), s = v.schritte[i];
+  document.title = v.titel;
+  const zs = nutzt(v, s), lauf = S.timer.findIndex(t => t.k === r.id + ":" + s.titel);
+  app.innerHTML = `<div class="koch"><header><a class="kn zwei" href="#${r.id}">Beenden</a><strong>${esc(v.titel)}</strong>${zahl(r)}</header>
+  <div class="balken">${v.schritte.map((x, j) => `<button id="s-${j}" data-schritt="${j}" class="${j <= i ? "da" : ""}" aria-label="Schritt ${j + 1}: ${esc(x.titel)}" ${j === i ? 'aria-current="step"' : ""}></button>`).join("")}</div>
+  <main><div class="schritt ${zs.length ? "" : "solo"}"><div><p class="nr">Schritt ${i + 1} von ${n}</p><h2>${esc(s.titel)}</h2><p class="txt">${text(v, s, f)}</p>${s.timer ? `<div id="gross" data-k="${esc(r.id + ":" + s.titel)}">${lauf < 0 ? `<button class="kn" id="timer">Timer starten: ${dauer(s.timer)}</button>` : ""}</div>${iphone ? `<details class="iph"><summary>Lieber die iPhone-Uhr nehmen</summary><a class="kn zwei" href="shortcuts://run-shortcut?name=Kochtimer&input=text&text=${s.timer}">In der iPhone-Uhr starten</a><p>Klingelt auch bei gesperrtem Handy. Einmalig einrichten: In der App „Kurzbefehle“ einen neuen Kurzbefehl mit dem Namen „Kochtimer“ anlegen, die Aktion „Timer starten“ hinzufügen, als Dauer die „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“.</p></details>` : ""}` : ""}${hinweis(r) && r.mehr.bei.some(w => s.titel.includes(w)) ? `<p class="mengen">${esc(hinweis(r))}</p>` : ""}</div>
+  ${zs.length ? `<div class="brauch"><h3>Dafür brauchst du</h3><ul>${zs.map(z => { const a = zeile(z, f); return `<li><b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></li>`; }).join("")}</ul></div>` : ""}</div></main>
+  <footer><button class="kn zwei" id="vor" ${i ? "" : "disabled"}>Zurück</button><button class="kn" id="weiter">${i === n - 1 ? "Fertig, guten Appetit" : "Weiter"}</button></footer></div>`;
+}
+function gehe(d) {
+  const { r } = ort(), n = fassung(r).schritte.length, j = (S.schritt[r.id] || 0) + d;
+  if (j < 0) return;
+  if (j >= n) { S.schritt[r.id] = 0; sichern(); location.hash = r.id; return; }
+  S.schritt[r.id] = j; zeigen();
+}
+let wach = null;
+async function wachbleiben(an) {
+  try { if (an && !wach && document.visibilityState === "visible") { wach = await navigator.wakeLock.request("screen"); wach.addEventListener("release", () => wach = null); } else if (!an && wach) { await wach.release(); wach = null; } } catch {}
+}
+
+/* ---------- Timer: laufen über Schritte und Neuladen weiter ---------- */
+let ton = null;
+function piep() {
+  try { navigator.vibrate?.([300, 150, 300]); } catch {}
+  if (!ton) return;
+  for (let i = 0; i < 3; i++) { const o = ton.createOscillator(), g = ton.createGain(), t = ton.currentTime + i * .28; o.frequency.value = 880; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .24); }
+}
+let takt = 0, gezeichnet = "";
+const rest = t => Math.max(0, Math.ceil((t.pause ?? t.ende - Date.now()) / 1000));
+const knoepfe = (t, i) => rest(t) ? `<button data-pause="${i}">${t.pause != null ? "Weiter" : "Pause"}</button><button data-plus="${i}">+1 Min.</button><button data-aus="${i}">Stopp</button>` : `<button data-aus="${i}">Ausschalten</button>`;
+// iPhone: Webseiten dürfen die Uhr-App nicht direkt stellen, ein Kurzbefehl namens „Kochtimer“ schon. In der claude.ai-Ansicht sind solche Links gesperrt.
+const iphone = (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) && self === top;
+const uhr = s => s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "Fertig";
+function ticken() {
+  const gross = document.getElementById("gross"), hier = gross?.dataset.k;
+  const schluessel = JSON.stringify([hier, S.timer.map(t => [t.k, !rest(t), t.pause != null])]) + !!gross?.firstChild;
+  if (schluessel !== gezeichnet) {
+    uhren.innerHTML = S.timer.map((t, i) => t.k === hier ? "" : `<div class="uhr ${rest(t) ? "" : "um"}"><span>${esc(t.name)}</span><b data-i="${i}"></b>${knoepfe(t, i)}</div>`).join("");
+    const i = S.timer.findIndex(t => t.k === hier);
+    if (gross && i >= 0) gross.innerHTML = `<div class="gross ${rest(S.timer[i]) ? "" : "um"}"><b data-i="${i}"></b><div>${knoepfe(S.timer[i], i)}</div></div>`;
+    document.documentElement.style.setProperty("--dock", uhren.offsetHeight ? uhren.offsetHeight + 12 + "px" : "0px");
+    gezeichnet = JSON.stringify([hier, S.timer.map(t => [t.k, !rest(t), t.pause != null])]) + !!gross?.firstChild;
+  }
+  document.querySelectorAll("b[data-i]").forEach(b => { const t = S.timer[b.dataset.i]; if (t) b.textContent = uhr(rest(t)); });
+  if (S.timer.some(t => !rest(t)) && takt++ % 8 === 0) piep();
+}
+setInterval(ticken, 250);
+
+/* ---------- Wege und Ereignisse ---------- */
+function ort() {
+  const h = decodeURIComponent(location.hash.slice(1)), k = h.endsWith("-kochen"), r = R.find(x => x.id === (k ? h.slice(0, -7) : h));
+  return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "" };
+}
+let letzte = null;
+function zeigen() {
+  const { r, k } = ort(), hier = location.hash, fokus = document.activeElement?.id;
+  if (r && k) kochen(r); else if (r) rezept(r); else bibliothek();
+  wachbleiben(k);
+  document.documentElement.style.overflow = k ? "hidden" : "";
+  uhren.style.bottom = k || (r && innerWidth <= 800) ? "92px" : "18px";
+  if (hier !== letzte) { scrollTo(0, 0); letzte = hier; } else if (fokus) document.getElementById(fokus)?.focus({ preventScroll: true });
+  sichern(); ticken();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b) return;
+  if ("start" in b.dataset) { e.preventDefault(); history.pushState(null, "", "#"); zeigen(); return; }
+  if (b.tagName === "A") return;
+  const { r } = ort(), d = b.dataset;
+  if (d.plus) { const t = S.timer[d.plus]; if (t.pause != null) t.pause += 60000; else t.ende += 60000; sichern(); return ticken(); }
+  if (d.pause) { const t = S.timer[d.pause]; if (t.pause != null) { t.ende = Date.now() + t.pause; delete t.pause; } else t.pause = t.ende - Date.now(); sichern(); return ticken(); }
+  if (d.aus) { S.timer.splice(d.aus, 1); return r ? zeigen() : (sichern(), ticken()); }
+  if (b.id === "stil") { S.stil = stil() === "dunkel" ? "hell" : "dunkel"; sichern(); return faerben(); }
+  if (b.id === "nurveg") { S.nurVeg = !S.nurVeg; R.forEach(x => { if (!fleischlos(x.kost)) delete S.variante[x.id]; }); return zeigen(); }
+  if (b.id === "alles") { S.q = ""; S.nurVeg = false; history.pushState(null, "", "#"); return zeigen(); }
+  if (!r) return;
+  if (b.id === "mehr" || b.id === "weniger") { S.personen[r.id] = Math.min(MAX, Math.max(1, personen(r) + (b.id === "mehr" ? 1 : -1))); return zeigen(); }
+  if (b.id === "variante") { S.variante[r.id] = !inVariante(r); S.schritt[r.id] = 0; return zeigen(); }
+  if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
+  if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
+  if (b.id === "kopieren") {
+    const v = fassung(r), n = personen(r), text = `${v.titel} (${n} ${n === 1 ? "Person" : "Personen"})\n` + v.zutaten.map(z => { const a = zeile(z, faktor(r)); return `- ${a.m} ${a.name}${a.notiz ? ` (${a.notiz})` : ""}`; }).join("\n");
+    const sagen = t => { b.textContent = t; setTimeout(() => b.textContent = "Liste kopieren", 2000); };
+    return void (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => sagen("Kopiert"), () => sagen("Kopieren nicht erlaubt"));
+  }
+  if (d.schritt) { S.schritt[r.id] = +d.schritt; return zeigen(); }
+  if (b.id === "vor") return gehe(-1);
+  if (b.id === "weiter") return gehe(1);
+  if (b.id === "timer") {
+    try { ton ??= new (window.AudioContext || window.webkitAudioContext)(); ton.resume(); } catch {}
+    const s = fassung(r).schritte[S.schritt[r.id] || 0];
+    S.timer.push({ k: r.id + ":" + s.titel, name: s.titel, ende: Date.now() + s.timer * 1000 }); return zeigen();
+  }
+});
+document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); } });
+document.addEventListener("change", e => { if (e.target.id === "sort") { S.sort = e.target.value; if (S.sort === "art" && ort().art) history.pushState(null, "", "#"); sichern(); liste(); } });
+document.addEventListener("keydown", e => {
+  if (!ort().k || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") gehe(1); if (e.key === "ArrowLeft") gehe(-1); if (e.key === "Escape") location.hash = ort().r.id;
+});
+let wisch = null;
+document.addEventListener("touchstart", e => { wisch = ort().k && e.touches.length === 1 && !e.target.closest("button") ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+document.addEventListener("touchend", e => {
+  if (!wisch) return; const x = e.changedTouches[0].clientX - wisch[0], y = e.changedTouches[0].clientY - wisch[1]; wisch = null;
+  if (Math.abs(x) > 70 && Math.abs(x) > 2 * Math.abs(y)) gehe(x < 0 ? 1 : -1);
+}, { passive: true });
+document.addEventListener("visibilitychange", () => { if (ort().k) wachbleiben(true); });
+addEventListener("hashchange", zeigen);
+addEventListener("popstate", () => { if (location.hash !== letzte) zeigen(); });
+
+/* Auf claude.ai lädt eine neue Fassung offene Seiten neu: Stand übernehmen */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+const start = d => { if (d && d.personen) Object.assign(S, d); faerben(); zeigen(); };
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
