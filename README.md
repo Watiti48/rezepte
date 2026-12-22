@@ -2,7 +2,7 @@
 
 Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (alle Rezepte). Läuft auf jedem kostenlosen Static-Hoster und per Doppelklick.
 
-`sw.js` macht die Seite offline nutzbar (Netz zuerst, sonst letzte Fassung). `schrift/` enthält die Schrift Outfit (OFL).
+`sw.js` macht die Seite offline nutzbar (Netz zuerst, sonst letzte Fassung). Aussehen wie eine iPhone-App: Systemschrift, iOS-Systemfarben, keine eigenen Schriftdateien.
 
 ## Neues Rezept hinzufügen
 1. `rezepte.js` frisch lesen und ein Objekt ans Ende von `window.REZEPTE` hängen. `index.html` bleibt unverändert.
@@ -16,7 +16,7 @@ Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (al
 - `kost`: `fleisch`, `fisch`, `vegetarisch` oder `vegan`
 - `personen`: für wie viele die Mengen gelten; `ergibt: [12, "Crêpes"]` optional
 - `minuten`: Zahl zum Sortieren; `zeiten`: `[["Am Herd", "ca. 12 Min."]]`
-- `tuch`: kräftige Farbe, leuchtet in der dunklen Ansicht hinter dem Teller, möglichst je Rezept anders
+- `tuch`: kräftige Farbe, tönt die Fläche hinter dem Teller, möglichst je Rezept anders
 - `zutaten`: `{ id, menge, einheit, name, plural, notiz, optional, gruppe, oder }`. `id` nur a-z. Einheiten g, ml, TL, EL, Prise, Päckchen …, bei Stückzahl weglassen und `plural` setzen. `oder: { menge, einheit, name }` für Alternativen.
 - `schritte`: `{ titel, text, timer }`. Zutaten im Text als `{id}` schreiben: Die Seite setzt dort Menge und Name passend zur Personenzahl ein und listet sie im Kochmodus. Mengen nie fest in den Text schreiben. `timer` in Sekunden bei jedem Schritt mit Zeitangabe.
 - `mehr: { ab, bei: [Schritt-Titel], text }`: Hinweis ab so vielen Personen, z. B. portionsweise braten

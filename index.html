@@ -3,154 +3,159 @@
 <head>
 <meta charset="utf-8">
 <title>Gut gedeckt</title>
-<meta name="claude:search" content="Persönliche Rezeptbibliothek auf Deutsch. Rezepte nach Art sortiert durchsuchen, Personenzahl einstellen, auf vegan oder vegetarisch umschalten und im Kochmodus Schritt für Schritt mit Timern kochen. Ruhige helle und dunkle Ansicht mit gezeichneten Tellern, einer pro Person. Auch: Kochbuch, Rezeptesammlung.">
+<meta name="claude:search" content="Persönliche Rezeptbibliothek auf Deutsch. Rezepte nach Art sortiert durchsuchen, Personenzahl einstellen, auf vegan oder vegetarisch umschalten und im Kochmodus Schritt für Schritt mit Timern kochen. Helle und dunkle Ansicht im Stil einer iPhone-App mit gezeichneten Tellern, einer pro Person. Auch: Kochbuch, Rezeptesammlung.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="schrift/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f2f2f7">
 <style>
-@font-face{font-family:Outfit;src:url(schrift/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--karte:#f3f3f1;--ink:#1b1b1b;--leise:#62625e;--akz:#1b1b1b;--aufakz:#fff;--linie:#e2e2de;--titel:#1b1b1b;--metall:#b4bac0;--feld:#fff}
-:root[data-stil=dunkel]{color-scheme:dark;--bg:#141816;--karte:#232a26;--ink:#f1f5ee;--leise:#a4b1a7;--akz:#b9f03c;--aufakz:#141816;--linie:#333d37;--titel:#b9f03c;--metall:#eef1f4;--feld:#2c3530}
-*{box-sizing:border-box;min-width:0}
+/* Aussehen wie eine iPhone-App: Systemschrift, iOS-Systemfarben, gruppierte Flächen */
+:root{color-scheme:light;--bg:#f2f2f7;--karte:#fff;--ink:#000;--leise:#6b6b70;--akz:#c93400;--aufakz:#fff;--linie:#c6c6c8;--fuell:#7676801f;--sanft:#c9340017;--gruen:#34c759;--aus:#78788029;--metall:#aeb4ba;--aus2:#b4b4ba;--mix:#fff;--ton:16%;--insel:#1c1c1e}
+:root[data-stil=dunkel]{color-scheme:dark;--bg:#000;--karte:#1c1c1e;--ink:#fff;--leise:#98989f;--akz:#ff9f0a;--aufakz:#000;--linie:#38383a;--fuell:#7676803d;--sanft:#ff9f0a2b;--gruen:#30d158;--aus:#78788052;--metall:#d1d1d6;--aus2:#6c6c72;--mix:#1c1c1e;--ton:38%;--insel:#2c2c2e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.42 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.018em;line-height:1.15;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--akz);outline-offset:3px}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid var(--akz);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Knöpfe und Schalter */
-.kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;background:var(--akz);color:var(--aufakz);font-weight:700;text-decoration:none}
-.kn.zwei{background:var(--karte);color:var(--ink)}
-.kn:disabled{opacity:.4;cursor:default}
-.schalter{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:700;text-align:start}
-.schalter i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--leise);position:relative;transition:background .2s}
-.schalter i::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
-.schalter[aria-checked=true] i{background:#2c8a45}.schalter[aria-checked=true] i::after{left:25px}
-.zahl{display:inline-flex;align-items:center;background:var(--karte);border-radius:14px;font-weight:700}
-.zahl button{width:48px;height:48px;font-size:26px;line-height:1;border-radius:14px}
-.zahl button:disabled{opacity:.3}
-.zahl output{min-width:92px;text-align:center}
-
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:25px;background:var(--akz);color:var(--aufakz);font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s}
+.kn:active,.zur:active{opacity:.55}
+.kn.zwei{background:var(--sanft);color:var(--akz)}
+.kn:disabled{background:var(--fuell);color:var(--leise);cursor:default;opacity:1}
+.schalter{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-align:start}
+.schalter i{flex:none;width:51px;height:31px;border-radius:16px;background:var(--aus);position:relative;transition:background .25s}
+.schalter i::after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;box-shadow:0 3px 8px #00000026,0 1px 1px #00000029;transition:left .25s cubic-bezier(.3,1.2,.5,1)}
+.schalter[aria-checked=true] i{background:var(--gruen)}.schalter[aria-checked=true] i::after{left:22px}
+.zahl{display:inline-flex;align-items:center;background:var(--fuell);border-radius:22px;font-weight:600}
+.zahl button{width:46px;height:44px;font-size:24px;font-weight:400;line-height:1;border-radius:22px;color:var(--akz)}
+.zahl button:disabled{color:var(--leise);opacity:.5}
+.zahl output{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
 svg.teller{display:block;width:100%;height:auto;overflow:visible}
 
 /* Bibliothek */
-.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:26px 20px}
-.kopf h1{font-size:clamp(34px,5vw,46px);color:var(--titel)}
-.sucht{display:flex;gap:10px;width:100%}.sucht .kn{flex:none;min-height:56px}
-.suche{flex:1;min-height:56px;border:0;border-radius:16px;background:var(--karte);padding:0 20px;font-size:18px}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:22px 6px}
+.kopf h1,.unterseite h1{font-size:34px}
+.kopf .schalter{font-size:15px;color:var(--leise)}
+.sucht{display:flex;gap:10px;width:100%}.sucht .kn{flex:none;min-height:44px;padding:0 18px}
+.suche{flex:1;height:44px;border:0;border-radius:12px;padding:0 12px 0 38px;font-size:17px;-webkit-appearance:none;appearance:none;background:var(--fuell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8a8e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.500' cy='8.500' r='5.500'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 10px 50%/21px no-repeat}
 .suche::placeholder{color:var(--leise);opacity:1}
-.leiste{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px 26px}
-select{min-height:44px;border-radius:12px;border:0;background:var(--karte);padding:0 12px;font-size:16px;font-weight:600}
-#liste{padding-bottom:70px}
-.regalkopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
-.unterseite{padding-block:22px 70px}.unterseite h1{font-size:clamp(36px,5vw,46px)}.unterseite .tun{margin:4px 0 20px}.regalkopf h2{font-size:32px}
-.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px}
-.gitter.arten{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),230px),1fr));gap:22px 14px}
-.rez{display:block;text-decoration:none}
-.rez .bild{display:block;background:var(--karte);border-radius:20px;padding:9% 15%;overflow:hidden}
-.rez svg{transition:transform .25s}.rez:hover svg{transform:scale(1.04)}
-[data-stil=dunkel] .rez .bild{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--t) 75%,#141816),#1d2420 78%)}
-.rez .bild.foto{padding:0;aspect-ratio:1.28}.foto img,.tisch img{display:block;width:100%;height:100%;object-fit:cover}.tisch img{border-radius:24px}
-.rez h3{font-size:22px;margin:12px 2px 0}
-.rez p{margin:3px 2px 0;font-size:16px;color:var(--leise)}
-.rez p.treffer{color:var(--ink);font-weight:600}
-.leer{padding:50px 0 90px;max-width:36em}.leer h2{font-size:32px;margin-bottom:10px}
+.leiste{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:10px 16px}
+select{min-height:44px;border:0;padding:0 20px 0 8px;color:var(--akz);-webkit-appearance:none;appearance:none;cursor:pointer;background:linear-gradient(45deg,#0000 50%,var(--akz) 50%) calc(100% - 9px) 55%/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--akz) 50%) calc(100% - 3px) 55%/6px 6px no-repeat}
+select option{color:#000;background:#fff}
+#liste{padding-bottom:60px}
+.regalkopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;margin-bottom:12px}.regalkopf h2{font-size:22px}
+.unterseite{padding-block:14px 60px}.unterseite .tun{margin:3px 0 18px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.gitter.arten{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),230px),1fr));gap:14px}
+.rez{display:block;text-decoration:none;background:var(--karte);border-radius:20px;overflow:hidden;padding-bottom:14px;transition:transform .2s}
+.rez:active{transform:scale(.97)}
+.rez .bild{display:block;background:color-mix(in srgb,var(--t) var(--ton),var(--mix));padding:9% 16%;overflow:hidden}
+.rez .bild.foto{padding:0;aspect-ratio:1.28}.foto img,.tisch img{display:block;width:100%;height:100%;object-fit:cover}.tisch img{border-radius:20px}
+.rez h3{font-size:20px;margin:13px 16px 0}
+.rez p{margin:3px 16px 0;font-size:15px;color:var(--leise)}
+.rez p.treffer{color:var(--akz)}
+.arten .rez h3{font-size:17px;font-weight:600;margin:11px 14px 0}.arten .rez p{margin:1px 14px 0}
+.leer{padding:50px 0 90px;max-width:36em}.leer h2{font-size:28px;margin-bottom:8px}
+
+/* Leiste oben: durchscheinend, der Titel erscheint nach dem Scrollen */
+.oben{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid transparent;transition:border-color .2s}
+.oben.weg{border-color:var(--linie)}
+.oben .w{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:8px;min-height:48px}
+.oben strong{pointer-events:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}.oben.weg strong{opacity:1}
+.zur{display:inline-flex;align-items:center;min-height:44px;color:var(--akz);white-space:nowrap;text-decoration:none}
+.zur svg{width:23px;flex:none}
+.oben .zur{justify-self:start}.oben strong+.zur{justify-self:end}
+#zurueck{margin-left:-8px;padding-right:10px}#zurueck svg{width:26px;margin-right:1px}
 
 /* Rezept */
-.held{background:var(--karte)}
-[data-stil=dunkel] .held{background:radial-gradient(circle at 72% 40%,color-mix(in srgb,var(--t) 60%,#141816),#1a201d 70%)}
-.held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;padding-block:20px 34px;min-height:min(560px,74vh)}
-.zur{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--karte);border-radius:12px;font-weight:600;white-space:nowrap;text-decoration:none}
-.zur svg{width:21px;flex:none}
-#zurueck{background:none;padding:0 14px 0 0;margin-left:-5px;font-size:19px;color:var(--titel)}#zurueck svg{width:25px;margin-right:3px}
-.oben{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--linie)}.oben .w{display:flex;justify-content:space-between;gap:10px;padding-block:6px}
-.karte{background:var(--feld);border-radius:20px;padding:26px}
-.karte h1{font-size:clamp(32px,4.4vw,50px)}
-.karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0}
-.karte dt{font-size:15px;color:var(--leise)}.karte dd{margin:0;font-weight:700;font-size:19px}
+.held{background:color-mix(in srgb,var(--t) var(--ton),var(--bg))}
+.held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;padding-block:28px 34px;min-height:min(500px,70vh)}
+.karte{background:var(--karte);border-radius:26px;padding:26px}
+.karte h1{font-size:clamp(28px,3.2vw,38px)}
+.karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 0}
+.karte dt{font-size:13px;color:var(--leise)}.karte dd{margin:0;font-weight:600}
 .steuer{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
-.tisch{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;width:100%;max-width:520px;aspect-ratio:1.12;margin:auto}
+.tisch{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;width:100%;max-width:500px;aspect-ratio:1.12;margin:auto}
 .tisch>svg.teller{width:var(--b)}
-.inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:44px 60px;padding-block:44px 80px;align-items:start}
-.inhalt h2{font-size:32px;margin-bottom:14px}
-.zut h3{font-size:19px;margin:20px 0 4px;color:var(--akz)}
-.zut ul{list-style:none;margin:0;padding:0}
-.zut li button{display:grid;grid-template-columns:26px 92px minmax(0,1fr);gap:10px;align-items:start;width:100%;min-height:46px;padding:10px 0;border-bottom:1px solid var(--linie);text-align:start}
-.hak{width:24px;height:24px;border-radius:7px;border:2px solid var(--akz);display:grid;place-items:center;margin-top:1px}
-.hak svg{width:16px;opacity:0}
-[aria-checked=true] .hak{background:var(--akz)}[aria-checked=true] .hak svg{opacity:1}
-[aria-checked=true] .hak~*{text-decoration:line-through;opacity:.65}
-.zut b{font-variant-numeric:tabular-nums}
-.zut small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
-.tun{margin:16px 0 0;color:var(--leise);font-size:16px}
-.unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding-block:0 24px}
-.steps li::before{content:counter(s);font:600 28px/1.1 Outfit,sans-serif;color:var(--akz)}
-.steps h3{font-size:23px;margin-bottom:5px}
-.steps p{margin:0;max-width:62ch}
-.mengen{color:var(--leise);font-weight:600;font-size:15px;margin-top:5px!important}
-.hinweis{background:var(--karte);border-radius:14px;padding:16px 18px;margin:0 0 24px;font-weight:600}
-.tipps{margin-top:18px;display:grid;gap:26px}.tipps h2{font-size:26px;margin-bottom:6px}
-.tipps ul{margin:0;padding-left:20px}.tipps li{margin-block:6px;max-width:62ch}
+.inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 40px;padding-block:34px 70px;align-items:start}
+.inhalt h2{font-size:22px;margin-bottom:10px}
+.zut h3{font-size:15px;font-weight:400;letter-spacing:0;margin:18px 16px 6px;color:var(--leise)}
+.zut ul,.steps,.tipps ul,.brauch ul{list-style:none;margin:0;padding:0;background:var(--karte);border-radius:20px;overflow:hidden}
+.zut li button{display:grid;grid-template-columns:24px 84px minmax(0,1fr);gap:12px;align-items:start;width:100%;min-height:46px;padding:11px 16px;text-align:start;position:relative}
+.zut li+li button::before,.steps li+li::after,.tipps li+li::before,.brauch li+li::before{content:"";position:absolute;top:0;right:0;left:52px;height:.5px;background:var(--linie)}
+.hak{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--aus2);display:grid;place-items:center}
+.hak svg{width:13px;opacity:0}
+[aria-checked=true] .hak{background:var(--akz);border-color:var(--akz)}[aria-checked=true] .hak svg{opacity:1}
+[aria-checked=true] .hak~*{color:var(--leise)}
+b{font-weight:600}.zut b{font-variant-numeric:tabular-nums}
+.zut small,.brauch small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
+.tun{margin:12px 16px 0;color:var(--leise);font-size:15px}.unterseite .tun{margin-inline:0}
+.unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.unter .kn{min-height:44px}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);padding:15px 18px 16px 16px}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--sanft);color:var(--akz);font-size:14px;font-weight:600;display:grid;place-items:center}
+.steps h3{font-size:17px;font-weight:600;line-height:24px;margin-bottom:3px}
+.steps p{margin:0;max-width:66ch}
+.mengen{color:var(--leise);font-size:15px;margin-top:5px!important}
+.hinweis{background:var(--sanft);border-radius:20px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.tipps{margin-top:30px;display:grid;gap:28px}.tipps li{position:relative;padding:12px 16px}.tipps li+li::before{left:16px}
 .mobil{display:none}
 
 /* Kochmodus */
 .koch{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
-.koch header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px max(16px,3vw)}
-.koch header strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.koch .zahl button{width:44px;height:44px}
-.balken{display:flex;gap:5px;padding:0 max(16px,3vw)}
+.koch header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px max(16px,3vw) 4px}
+.koch header strong{flex:1;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.koch header .kn{min-height:44px;padding:0 18px}
+.balken{display:flex;gap:4px;padding:0 max(16px,3vw)}
 .balken button{flex:1;height:32px;display:grid;align-items:center}
-.balken button::after{content:"";height:9px;border-radius:5px;background:var(--linie)}
+.balken button::after{content:"";height:4px;border-radius:2px;background:var(--aus)}
 .balken .da::after{background:var(--akz)}
-.koch main{flex:1;overflow:auto;padding:22px max(16px,3vw) calc(22px + var(--dock,0px))}
-.schritt{min-height:100%;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 56px;align-content:center;align-items:center}
-.schritt.solo{grid-template-columns:minmax(0,760px);justify-content:center}
-.schritt h2{font-size:clamp(34px,5.4vw,60px);margin:4px 0 16px;color:var(--akz)}
-.schritt .txt{font-size:clamp(21px,2.4vw,28px);line-height:1.42;margin:0}
-.schritt .nr{font-weight:700;margin:0}
-.schritt .kn{margin-top:24px;font-size:19px;min-height:56px}
-.brauch{background:var(--karte);border-radius:18px;padding:20px 24px}
-.brauch h3{font-size:20px;margin-bottom:6px}
-.brauch ul{margin:0;padding:0;list-style:none}
-.brauch li{display:flex;gap:14px;padding:9px 0;font-size:19px;line-height:1.3}
-.brauch li+li{border-top:1px solid var(--linie)}
-.brauch b{flex:0 0 88px}
-.brauch small{color:var(--leise);font-size:15px;display:block}
-.koch footer{display:flex;gap:12px;padding:12px max(16px,3vw) max(16px,env(safe-area-inset-bottom,0px))}
-.koch footer .kn{flex:1;min-height:60px;font-size:19px}.koch footer .kn:last-child{flex:2}
+.koch main{flex:1;overflow:auto;padding:18px max(16px,3vw) calc(22px + var(--dock,0px))}
+.schritt{min-height:100%;max-width:1040px;margin:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 56px;align-content:center;align-items:center}
+.schritt.solo{grid-template-columns:minmax(0,720px);justify-content:center}
+.schritt h2{font-size:clamp(32px,4.4vw,48px);margin:3px 0 14px}
+.schritt .txt{font-size:clamp(21px,2.1vw,26px);line-height:1.4;margin:0}
+.schritt .nr{font-size:15px;font-weight:600;color:var(--akz);margin:0}
+.schritt .kn{margin-top:22px}
+.brauch h3{font-size:15px;font-weight:400;letter-spacing:0;color:var(--leise);margin:0 16px 6px}
+.brauch li{position:relative;display:flex;gap:14px;padding:12px 16px;line-height:1.3}
+.brauch li+li::before{left:16px}
+.brauch b{flex:0 0 84px;font-variant-numeric:tabular-nums}
+.koch footer{display:flex;gap:12px;padding:10px max(16px,3vw) max(16px,env(safe-area-inset-bottom,0px))}
+.koch footer .kn{flex:1;min-height:54px;border-radius:27px}.koch footer .kn:last-child{flex:2}
 
 /* Laufende Timer */
 #uhren{position:fixed;z-index:9;left:0;right:0;bottom:92px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-inline:16px;pointer-events:none}
-.uhr{pointer-events:auto;display:flex;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding-left:16px;font-weight:600;gap:8px;max-width:100%}
-.uhr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.uhr b{font-size:21px;font-variant-numeric:tabular-nums}
-.uhr button{flex:none;white-space:nowrap;min-height:48px;padding:0 13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.iph{margin-top:18px;max-width:560px}.iph summary{min-height:44px;font-weight:600;cursor:pointer}.iph .kn{margin:4px 0 10px;font-size:17px;min-height:48px}.iph p{margin:0;font-size:16px}
-.gross{display:inline-block;margin-top:22px;padding:16px 24px 8px;border-radius:18px;background:var(--ink);color:var(--bg)}
-.gross b{display:block;font:600 clamp(60px,9vw,92px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
-.gross button{min-height:52px;padding-right:22px;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px}
-.gross.um{background:#ffc93c;color:#1b1b1b}
-.uhr.um{background:#ffc93c;color:#1b1b1b;animation:puls .7s infinite alternate}
-@keyframes puls{to{transform:scale(1.04)}}
+.uhr{pointer-events:auto;display:flex;align-items:center;background:var(--insel);color:#fff;border-radius:27px;padding:4px 6px 4px 20px;gap:10px;max-width:100%;box-shadow:0 8px 28px #00000040}
+.uhr span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uhr b{font-size:20px;color:#ff9f0a;font-variant-numeric:tabular-nums}
+.uhr button{flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;font-weight:600;background:#ffffff24}
+.uhr button+button{margin-left:-4px}
+.gross{margin-top:22px;padding:18px 20px;border-radius:26px;background:var(--karte);width:fit-content;max-width:100%}
+.gross b{display:block;font-size:clamp(68px,8vw,88px);font-weight:300;letter-spacing:-.03em;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.gross div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.gross button{min-height:44px;padding:0 17px;border-radius:22px;background:var(--fuell);font-weight:600}
+.gross button:first-child{background:var(--sanft);color:var(--akz)}
+.gross.um,.uhr.um{background:#ff9f0a;color:#000}.um b{color:#000!important}.um button{background:#00000024!important;color:#000!important}
+.uhr.um{animation:puls .7s infinite alternate}
+.iph{margin-top:14px;max-width:560px}.iph summary{min-height:44px;color:var(--akz);cursor:pointer}.iph .kn{margin:0 0 10px;min-height:44px}.iph p{margin:0;font-size:15px;color:var(--leise)}
+@keyframes puls{to{transform:scale(1.03)}}
 
 @media(max-width:800px){
-.held .w{grid-template-columns:minmax(0,1fr);padding-block:14px 24px;gap:16px}
-.nurpc{display:none}.suche{font-size:16px;padding:0 14px}.sucht .kn{padding:0 16px}.kopfteil{display:contents}.tisch{order:1;max-width:330px}.karte{order:2;padding:20px}
-.karte .kn{display:none}
-.inhalt{grid-template-columns:minmax(0,1fr);padding-block:32px 120px}
-.mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--linie)}
-.mobil .kn{width:100%;min-height:54px;font-size:19px}
+.held .w{grid-template-columns:minmax(0,1fr);padding-block:10px 20px;gap:14px;min-height:0}
+.kopfteil{display:contents}.tisch{order:1;max-width:310px}.karte{order:2;padding:20px;border-radius:22px}
+.karte .kn,.nurpc,.uhr [data-plus]{display:none}
+.inhalt{grid-template-columns:minmax(0,1fr);padding-block:26px 110px}
+.mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--linie)}
+.mobil .kn{width:100%}
 .schritt,.schritt.solo{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px}
 .koch header strong{display:none}
-.kopf{padding-block:18px 14px}.arten h3{font-size:19px;margin-top:9px}
-.brauch li{font-size:18px}
-.uhr [data-plus]{display:none}
+.gross{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -177,7 +182,7 @@ const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S));
 /* ---------- Hell oder dunkel: eigene Wahl, sonst wie das Gerät ---------- */
 const nacht = matchMedia("(prefers-color-scheme: dark)"), wurzel = document.documentElement;
 const stil = () => S.stil || { dark: "dunkel", light: "hell" }[wurzel.dataset.theme] || (nacht.matches ? "dunkel" : "hell");
-const faerben = () => { if (wurzel.dataset.stil !== stil()) wurzel.dataset.stil = stil(); const b = document.getElementById("stil"); if (b) b.setAttribute("aria-checked", stil() === "dunkel"); };
+const faerben = () => { if (wurzel.dataset.stil !== stil()) wurzel.dataset.stil = stil(); document.querySelector("meta[name=theme-color]").content = stil() === "dunkel" ? "#000000" : "#f2f2f7"; const b = document.getElementById("stil"); if (b) b.setAttribute("aria-checked", stil() === "dunkel"); };
 faerben();
 nacht.addEventListener("change", faerben);
 new MutationObserver(faerben).observe(wurzel, { attributes: true, attributeFilter: ["data-theme"] });
@@ -273,7 +278,7 @@ function karte(r) {
   const auch = r.variante && !inVariante(r) ? `auch ${r.variante.kost}` : "";
   return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
-const leiste = rechts => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a>${rechts}</div></nav>`;
+const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
 const HAUS = `<a class="zur" href="#" data-start aria-label="Startseite" title="Startseite"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg></a>`;
 const gitter = rs => `<div class="gitter">${rs.map(karte).join("")}</div>`;
 const LEER = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
@@ -300,11 +305,11 @@ function liste() {
 function artSeite(art) { // eigene Unterseite, damit klar ist, dass man eine Ebene tiefer ist
   S.q = ""; const arten = jeArt(auswahl()), name = Object.keys(arten).find(a => artId(a) === art), rs = name ? arten[name].sort(abc) : [];
   document.title = name || "Gut gedeckt"; S.von = location.hash; S.zufall = "";
-  app.innerHTML = leiste("") + `<main class="w unterseite">${name ? `<h1>${esc(name)}</h1><p class="tun">${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}${S.nurVeg ? ", nur vegetarisch" : ""}</p>${gitter(rs)}` : LEER}</main>`;
+  app.innerHTML = leiste(name || "", "") + `<main class="w unterseite">${name ? `<h1>${esc(name)}</h1><p class="tun">${rs.length} ${rs.length === 1 ? "Rezept" : "Rezepte"}${S.nurVeg ? ", nur vegetarisch" : ""}</p>${gitter(rs)}` : LEER}</main>`;
 }
 function bibliothek() {
   document.title = "Gut gedeckt"; S.von = "#"; S.zufall = "";
-  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Gut gedeckt</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
   <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }
@@ -323,7 +328,7 @@ function rezept(r) {
   const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
   const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
-  app.innerHTML = leiste(S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : "") + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
+  app.innerHTML = leiste(v.titel, S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : "") + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
   <div class="steuer">${zahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
@@ -469,6 +474,7 @@ document.addEventListener("touchend", e => {
 }, { passive: true });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (ort().k) wachbleiben(true); else nachsehen(); });
 document.addEventListener("pointerdown", () => { if (S.timer.length) tonAn(); }); // nach dem Neuladen braucht der Ton wieder eine Berührung
+addEventListener("scroll", () => { const o = document.querySelector(".oben"), t = document.querySelector("h1"); if (o && t) o.classList.toggle("weg", t.getBoundingClientRect().bottom < 48); }, { passive: true });
 addEventListener("hashchange", zeigen);
 addEventListener("popstate", () => { if (location.hash !== letzte) zeigen(); });
 
