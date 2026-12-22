@@ -159,7 +159,7 @@ select{min-height:44px;border-radius:12px;border:0;background:var(--karte);paddi
 <script>document.write(`<script src="rezepte.js?${Date.now()}"><\/script>`)</script>
 <script>
 {
-const R = window.REZEPTE || [], app = document.getElementById("app"), uhren = document.getElementById("uhren");
+const CODE = document.currentScript, R = window.REZEPTE || [], app = document.getElementById("app"), uhren = document.getElementById("uhren");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const schlicht = s => s.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")); // findet Hähnchen, Haehnchen und Hahnchen
@@ -351,6 +351,7 @@ async function wachbleiben(an) {
 
 /* ---------- Timer: laufen über Schritte und Neuladen weiter ---------- */
 let ton = null;
+const tonAn = () => { try { ton ??= new (window.AudioContext || window.webkitAudioContext)(); ton.resume(); } catch {} };
 function piep() {
   try { navigator.vibrate?.([300, 150, 300]); } catch {}
   if (!ton) return;
@@ -377,16 +378,35 @@ function ticken() {
 }
 setInterval(ticken, 250);
 
+/* ---------- Zurück aus dem Hintergrund: gibt es eine neuere Fassung? Nie im Kochmodus, bei laufendem Timer oder beim Tippen ---------- */
+const stoert = () => ort().k || S.timer.length > 0 || document.activeElement?.id === "suche" || document.visibilityState !== "visible";
+let schaut = false;
+async function nachsehen() {
+  if (schaut || self !== top || !location.protocol.startsWith("http") || stoert()) return;
+  schaut = true;
+  try {
+    const holen = async u => { const a = await fetch(u); if (!a.ok) throw 0; return a.text(); };
+    const [daten, seite] = await Promise.all([holen("rezepte.js?" + Date.now()), holen("./?" + Date.now())]);
+    const neu = {}; new Function("window", daten)(neu);
+    const gleich = JSON.stringify(neu.REZEPTE) === JSON.stringify(R) && [document.querySelector("style"), CODE].every(x => seite.includes(x.textContent));
+    if (!gleich && neu.REZEPTE?.length && !stoert()) {
+      sichern(); sessionStorage.setItem(SPEICHER, JSON.stringify({ y: scrollY, q: S.q, h: location.hash })); location.reload();
+    }
+  } catch {} finally { schaut = false; }
+}
+
 /* ---------- Wege und Ereignisse ---------- */
 function ort() {
   const h = decodeURIComponent(location.hash.slice(1)), k = h.endsWith("-kochen"), r = R.find(x => x.id === (k ? h.slice(0, -7) : h));
   return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "" };
 }
-let letzte = null;
+let letzte = null, kochte = false;
 function zeigen() {
   const { r, k } = ort(), hier = location.hash, fokus = document.activeElement?.id;
   if (r && k) kochen(r); else if (r) rezept(r); else bibliothek();
   wachbleiben(k);
+  if (kochte && !k) setTimeout(nachsehen);
+  kochte = k;
   document.documentElement.style.overflow = k ? "hidden" : "";
   uhren.style.bottom = k || (r && innerWidth <= 800) ? "92px" : "18px";
   if (hier !== letzte) { scrollTo(0, 0); letzte = hier; } else if (fokus) document.getElementById(fokus)?.focus({ preventScroll: true });
@@ -418,7 +438,7 @@ document.addEventListener("click", e => {
   if (b.id === "vor") return gehe(-1);
   if (b.id === "weiter") return gehe(1);
   if (b.id === "timer") {
-    try { ton ??= new (window.AudioContext || window.webkitAudioContext)(); ton.resume(); } catch {}
+    tonAn();
     const s = fassung(r).schritte[S.schritt[r.id] || 0];
     S.timer.push({ k: r.id + ":" + s.titel, name: s.titel, ende: Date.now() + s.timer * 1000 }); return zeigen();
   }
@@ -435,7 +455,8 @@ document.addEventListener("touchend", e => {
   if (!wisch) return; const x = e.changedTouches[0].clientX - wisch[0], y = e.changedTouches[0].clientY - wisch[1]; wisch = null;
   if (Math.abs(x) > 70 && Math.abs(x) > 2 * Math.abs(y)) gehe(x < 0 ? 1 : -1);
 }, { passive: true });
-document.addEventListener("visibilitychange", () => { if (ort().k) wachbleiben(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (ort().k) wachbleiben(true); else nachsehen(); });
+document.addEventListener("pointerdown", () => { if (S.timer.length) tonAn(); }); // nach dem Neuladen braucht der Ton wieder eine Berührung
 addEventListener("hashchange", zeigen);
 addEventListener("popstate", () => { if (location.hash !== letzte) zeigen(); });
 
@@ -449,7 +470,12 @@ if ("serviceWorker" in navigator && self === top && location.protocol.startsWith
 /* Auf claude.ai lädt eine neue Fassung offene Seiten neu: Stand übernehmen */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
-const start = d => { if (d && d.personen) Object.assign(S, d); faerben(); zeigen(); };
+const start = d => { if (d && d.personen) Object.assign(S, d);
+  let da = null; try { da = JSON.parse(sessionStorage.getItem(SPEICHER)); sessionStorage.removeItem(SPEICHER); } catch {}
+  if (da) S.q = da.q;
+  faerben(); zeigen();
+  if (da && da.h === location.hash) scrollTo(0, da.y);
+};
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>

@@ -24,3 +24,5 @@ Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (al
 - `variante`: vegetarische oder vegane Fassung als Schalter, nie als eigenes Rezept. Braucht `schalter` (Beschriftung) und `kost`, dazu alle abweichenden Felder komplett (`titel`, `arten`, `zutaten`, `schritte`, `bild`, …). Nicht genannte Felder gelten weiter.
 - `foto`: optional, z. B. `"fotos/bratreis.jpg"`. Ersetzt die Zeichnung. Fotos auf höchstens 1400 px Breite als JPEG ohne Metadaten (GPS!) in `fotos/` ablegen. Die Variante braucht ihr eigenes `foto`, sonst zeigt sie ihre Zeichnung.
 - `bild`: `{ besteck: "staebchen" | "gabel", lagen: [{ form, farbe, x, y, r, n }] }`. Teller mit Mitte 0/0, Innenradius 74. Formen: reis, sauce, stuecke, ringe, punkte, crepes, scheiben, faeden, blaetter, ei, speck. Fehlt eine Form, in `teller()` in `index.html` und in `pruefen.mjs` ergänzen.
+
+Beim Zurückkehren aus dem Hintergrund vergleicht `nachsehen()` die offene Seite mit der veröffentlichten und lädt bei Unterschieden neu, außer im Kochmodus oder bei laufendem Timer.
