@@ -20,10 +20,13 @@ Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (al
 - `tuch`: kräftige Farbe, tönt die Fläche hinter dem Teller, möglichst je Rezept anders
 - `zutaten`: `{ id, menge, einheit, name, plural, notiz, optional, gruppe, oder }`. `id` nur a-z. Einheiten g, ml, TL, EL, Prise, Päckchen …, bei Stückzahl weglassen und `plural` setzen. `oder: { menge, einheit, name }` für Alternativen.
 - `schritte`: `{ titel, text, timer }`. Zutaten im Text als `{id}` schreiben: Die Seite setzt dort Menge und Name passend zur Personenzahl ein und listet sie im Kochmodus. Mengen nie fest in den Text schreiben. `timer` in Sekunden bei jedem Schritt mit Zeitangabe.
+- `naehrwerte: { kcal, eiweiss, kohlenhydrate, fett }`: Schätzung je Portion (ganze Zahlen, g). Pflicht, auch in der `variante`. Aus den Zutaten geteilt durch `personen` rechnen, bei Markenprodukten die Packungswerte nachschlagen.
 - `mehr: { ab, bei: [Schritt-Titel], text }`: Hinweis ab so vielen Personen, z. B. portionsweise braten
 - `listen`: `[{ titel: "Tipps", punkte: [...] }]`
 - `variante`: vegetarische oder vegane Fassung als Schalter, nie als eigenes Rezept. Braucht `schalter` (Beschriftung) und `kost`, dazu alle abweichenden Felder komplett (`titel`, `arten`, `zutaten`, `schritte`, `bild`, …). Nicht genannte Felder gelten weiter.
 - `foto`: optional, z. B. `"fotos/bratreis.jpg"`. Ersetzt die Zeichnung. Fotos auf höchstens 1400 px Breite als JPEG ohne Metadaten (GPS!) in `fotos/` ablegen. Die Variante braucht ihr eigenes `foto`, sonst zeigt sie ihre Zeichnung.
 - `bild`: `{ besteck: "staebchen" | "gabel", lagen: [{ form, farbe, x, y, r, n }] }`. Teller mit Mitte 0/0, Innenradius 74. Formen: reis, sauce, stuecke, ringe, punkte, crepes, scheiben, faeden, blaetter, ei, speck. Fehlt eine Form, in `teller()` in `index.html` und in `pruefen.mjs` ergänzen.
+
+Aufbau: Leiste unten mit Rezepte, Ideen (Vorschlag, Zeitfilter, Resteküche), Wochenplan, Einkauf, Mehr (Aussehen, Sicherung), siehe `REITER` und `SEITEN`. Gleiche Zutaten werden auf der Einkaufsliste über ihren `name` zusammengezählt, deshalb vorhandene Zutatennamen wiederverwenden. Eigene Daten liegen nur im Browser; neue Felder in `S` auch in `TEILE` und `pruefeSicherung()` aufnehmen.
 
 Beim Zurückkehren aus dem Hintergrund vergleicht `nachsehen()` die offene Seite mit der veröffentlichten und lädt bei Unterschieden neu, außer im Kochmodus oder bei laufendem Timer.

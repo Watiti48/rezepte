@@ -17,6 +17,7 @@ window.REZEPTE = [
     { form: "stuecke", farbe: "#c4621d", x: 24, y: 16, r: 36, n: 9 },
     { form: "ringe", farbe: "#4f9a2f", x: 8, y: 4, r: 48, n: 9 },
     { form: "punkte", farbe: "#fff0c2", x: 24, y: 16, r: 36, n: 22 } ] },
+  naehrwerte: { kcal: 640, eiweiss: 49, kohlenhydrate: 76, fett: 15 },
   zutaten: [
     { id: "reis", menge: 70, einheit: "g", name: "Jasminreis", gruppe: "Reis" },
     { id: "reiswasser", menge: 100, einheit: "ml", name: "Wasser für den Reis", gruppe: "Reis" },
@@ -57,6 +58,7 @@ window.REZEPTE = [
       { form: "stuecke", farbe: "#e0a04a", x: 24, y: 16, r: 36, n: 9 },
       { form: "ringe", farbe: "#4f9a2f", x: 4, y: 2, r: 54, n: 15 },
       { form: "punkte", farbe: "#fff0c2", x: 24, y: 16, r: 36, n: 22 } ] },
+    naehrwerte: { kcal: 640, eiweiss: 44, kohlenhydrate: 73, fett: 17 },
     zutaten: [
       { id: "reis", menge: 70, einheit: "g", name: "Jasminreis", gruppe: "Reis" },
       { id: "reiswasser", menge: 100, einheit: "ml", name: "Wasser für den Reis", gruppe: "Reis" },
@@ -104,6 +106,7 @@ window.REZEPTE = [
     { form: "speck", farbe: "#a8321f", x: 0, y: 0, r: 54, n: 9 },
     { form: "ringe", farbe: "#4f9a2f", x: 0, y: 0, r: 56, n: 12 },
     { form: "faeden", farbe: "#ff8a5c", x: 0, y: 4, r: 46, n: 4 } ] },
+  naehrwerte: { kcal: 920, eiweiss: 29, kohlenhydrate: 84, fett: 52 },
   zutaten: [
     { id: "reis", menge: 200, einheit: "g", name: "Jasminreis", notiz: "roh gewogen", gruppe: "Reis" },
     { id: "reiswasser", menge: 260, einheit: "ml", name: "Wasser für den Reis", gruppe: "Reis" },
@@ -148,6 +151,7 @@ window.REZEPTE = [
     { form: "crepes", farbe: "#f2bf62", x: 0, y: 0, r: 60, n: 3 },
     { form: "scheiben", farbe: "#fff0b0", x: 30, y: 34, r: 24, n: 5 },
     { form: "faeden", farbe: "#5a2a14", x: 0, y: 0, r: 52, n: 5 } ] },
+  naehrwerte: { kcal: 620, eiweiss: 21, kohlenhydrate: 75, fett: 25 },
   zutaten: [
     { id: "mehl", menge: 250, einheit: "g", name: "Weizenmehl", notiz: "Type 405" },
     { id: "milch", menge: 500, einheit: "ml", name: "Milch" },
@@ -188,6 +192,7 @@ window.REZEPTE = [
       { form: "crepes", farbe: "#f0d08c", x: 0, y: 0, r: 60, n: 3 },
       { form: "scheiben", farbe: "#fff0b0", x: 30, y: 34, r: 24, n: 5 },
       { form: "punkte", farbe: "#a5552a", x: 0, y: 0, r: 50, n: 26 } ] },
+    naehrwerte: { kcal: 510, eiweiss: 10, kohlenhydrate: 79, fett: 16 },
     zutaten: [
       { id: "mehl", menge: 250, einheit: "g", name: "Weizenmehl" },
       { id: "milch", menge: 550, einheit: "ml", name: "Hafer- oder Sojadrink", notiz: "nur ohne Ei, nicht vegan: Milch geht auch" },

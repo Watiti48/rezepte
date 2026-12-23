@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#f2f2f7">
 <style>
 /* Aussehen wie eine iPhone-App: Systemschrift, iOS-Systemfarben, gruppierte Flächen */
-:root{color-scheme:light;--bg:#f2f2f7;--karte:#fff;--ink:#000;--leise:#6b6b70;--akz:#c93400;--aufakz:#fff;--linie:#c6c6c8;--fuell:#7676801f;--sanft:#c9340017;--gruen:#34c759;--aus:#78788029;--metall:#aeb4ba;--aus2:#b4b4ba;--mix:#fff;--ton:16%;--insel:#1c1c1e}
-:root[data-stil=dunkel]{color-scheme:dark;--bg:#000;--karte:#1c1c1e;--ink:#fff;--leise:#98989f;--akz:#ff9f0a;--aufakz:#000;--linie:#38383a;--fuell:#7676803d;--sanft:#ff9f0a2b;--gruen:#30d158;--aus:#78788052;--metall:#d1d1d6;--aus2:#6c6c72;--mix:#1c1c1e;--ton:38%;--insel:#2c2c2e}
+:root{color-scheme:light;--bg:#f2f2f7;--karte:#fff;--ink:#000;--leise:#6b6b70;--akz:#c93400;--aufakz:#fff;--linie:#c6c6c8;--fuell:#7676801f;--sanft:#c9340017;--gruen:#34c759;--aus:#78788029;--metall:#aeb4ba;--aus2:#b4b4ba;--mix:#fff;--ton:16%;--insel:#1c1c1e;--wahl:#fff}
+:root[data-stil=dunkel]{color-scheme:dark;--bg:#000;--karte:#1c1c1e;--ink:#fff;--leise:#98989f;--akz:#ff9f0a;--aufakz:#000;--linie:#38383a;--fuell:#7676803d;--sanft:#ff9f0a2b;--gruen:#30d158;--aus:#78788052;--metall:#d1d1d6;--aus2:#6c6c72;--mix:#1c1c1e;--ton:38%;--insel:#2c2c2e;--wahl:#636366}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.42 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -47,16 +47,14 @@ svg.teller{display:block;width:100%;height:auto;overflow:visible}
 /* Bibliothek */
 .kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:22px 6px}
 .kopf h1,.unterseite h1{font-size:34px}
-.kopf .schalter{font-size:15px;color:var(--leise)}
-.sucht{display:flex;gap:10px;width:100%}.sucht .kn{flex:none;min-height:44px;padding:0 18px}
-.suche{flex:1;height:44px;border:0;border-radius:12px;padding:0 12px 0 38px;font-size:17px;-webkit-appearance:none;appearance:none;background:var(--fuell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8a8e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.500' cy='8.500' r='5.500'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 10px 50%/21px no-repeat}
+.suche{width:100%;height:44px;border:0;border-radius:12px;padding:0 12px 0 38px;font-size:17px;-webkit-appearance:none;appearance:none;background:var(--fuell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8a8e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.500' cy='8.500' r='5.500'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 10px 50%/21px no-repeat}
 .suche::placeholder{color:var(--leise);opacity:1}
 .leiste{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:10px 16px}
 select{min-height:44px;border:0;padding:0 20px 0 8px;color:var(--akz);-webkit-appearance:none;appearance:none;cursor:pointer;background:linear-gradient(45deg,#0000 50%,var(--akz) 50%) calc(100% - 9px) 55%/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--akz) 50%) calc(100% - 3px) 55%/6px 6px no-repeat}
 select option{color:#000;background:#fff}
-#liste{padding-bottom:60px}
+#liste{padding-bottom:110px}
 .regalkopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;margin-bottom:12px}.regalkopf h2{font-size:22px}
-.unterseite{padding-block:14px 60px}.unterseite .tun{margin:3px 0 18px}
+.unterseite{padding-block:14px 110px}.unterseite .tun{margin:3px 0 18px}
 .gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .gitter.arten{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),230px),1fr));gap:14px}
 .rez{display:block;text-decoration:none;background:var(--karte);border-radius:20px;overflow:hidden;padding-bottom:14px;transition:transform .2s}
@@ -74,7 +72,7 @@ select option{color:#000;background:#fff}
 .oben.weg{border-color:var(--linie)}
 .oben .w{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:8px;min-height:48px}
 .oben strong{pointer-events:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}.oben.weg strong{opacity:1}
-.zur{display:inline-flex;align-items:center;min-height:44px;color:var(--akz);white-space:nowrap;text-decoration:none}
+.zur{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--akz);white-space:nowrap;text-decoration:none}
 .zur svg{width:23px;flex:none}
 .oben .zur{justify-self:start}.rechts{justify-self:end;display:flex;gap:18px}
 #zurueck{margin-left:-8px;padding-right:10px}#zurueck svg{width:26px;margin-right:1px}
@@ -89,7 +87,7 @@ select option{color:#000;background:#fff}
 .steuer{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
 .tisch{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;width:100%;max-width:500px;aspect-ratio:1.12;margin:auto}
 .tisch>svg.teller{width:var(--b)}
-.inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 40px;padding-block:34px 70px;align-items:start}
+.inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 40px;padding-block:34px 120px;align-items:start}
 .inhalt h2{font-size:22px;margin-bottom:10px}
 .zut h3{font-size:15px;font-weight:400;letter-spacing:0;margin:18px 16px 6px;color:var(--leise)}
 .zut ul,.steps,.tipps ul,.brauch ul{list-style:none;margin:0;padding:0;background:var(--karte);border-radius:20px;overflow:hidden}
@@ -100,6 +98,7 @@ select option{color:#000;background:#fff}
 [aria-checked=true] .hak{background:var(--akz);border-color:var(--akz)}[aria-checked=true] .hak svg{opacity:1}
 [aria-checked=true] .hak~*{color:var(--leise)}
 b{font-weight:600}.zut b{font-variant-numeric:tabular-nums}
+.zut li span,.brauch span{overflow-wrap:break-word;hyphens:auto}
 .zut small,.brauch small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
 .tun{margin:12px 16px 0;color:var(--leise);font-size:15px}.unterseite .tun{margin-inline:0}
 .unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.unter .kn{min-height:44px}
@@ -117,6 +116,39 @@ b{font-weight:600}.zut b{font-variant-numeric:tabular-nums}
 .kochtage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;min-height:60px;border-bottom:.5px solid var(--linie)}
 textarea{display:block;width:100%;border:0;margin:0;padding:14px 16px;font:inherit;color:inherit;background:none;resize:none;overflow:hidden}textarea::placeholder{color:var(--leise);opacity:1}textarea:focus-visible{outline-offset:-3px;border-radius:0 0 20px 20px}
 .schritt .hinweis{white-space:pre-line}
+
+/* Leiste unten und ihre Seiten */
+#reiter{position:fixed;z-index:4;inset:auto 0 0;display:flex;padding:6px 4px max(8px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--linie)}
+#reiter a{flex:1;display:grid;justify-items:center;gap:1px;min-height:46px;font-size:11px;line-height:1.3;font-weight:500;color:var(--leise);text-decoration:none;white-space:nowrap;border-radius:12px}
+#reiter a[aria-current]{color:var(--akz)}
+#reiter a>span{position:relative;height:27px}#reiter svg{width:27px;height:27px}
+#reiter i{position:absolute;left:18px;top:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d70015;color:#fff;font:600 12px/18px -apple-system,system-ui,sans-serif;text-align:center}
+@media(min-width:801px){#reiter{inset:auto auto 16px 50%;transform:translateX(-50%);padding:6px 8px;border:.5px solid var(--linie);border-radius:32px;box-shadow:0 8px 28px #00000026}#reiter a{min-width:92px}}
+.reiterseite{max-width:720px;padding-top:22px}.reiterseite h2{font-size:22px;margin:28px 0 10px}.reiterseite .regalkopf{margin:26px 0 10px;flex-wrap:nowrap}.reiterseite .regalkopf h2{margin:0}
+.reiterseite>.tun{margin:10px 16px 0}.reiterseite h1+.tun{margin:4px 0 0}
+.block{background:var(--karte);border-radius:20px;overflow:hidden;margin:0;padding:0;list-style:none}
+.polster{padding:16px;display:grid;gap:12px}.polster .schalter{justify-content:space-between;flex-direction:row-reverse}
+.segment{display:flex;background:var(--fuell);border-radius:12px;padding:2px}
+.segment button{flex:1;min-height:40px;border-radius:10px;font-size:15px;white-space:nowrap}.segment [aria-pressed=true]{background:var(--wahl);font-weight:600;box-shadow:0 2px 8px #0000001f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--karte);text-align:start}.chips [aria-pressed=true]{background:var(--akz);color:var(--aufakz);font-weight:600}
+.chips .mehrda{background:none;color:var(--akz)}
+.reihen li{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 8px;padding:10px 12px 10px 14px}
+.reihen li>a,.reihen li>[data-einplanen]{flex:1 1 200px;display:flex;align-items:center;gap:14px;text-decoration:none;text-align:start;line-height:1.3;min-height:48px}
+.reihen li+li::before{content:"";position:absolute;top:0;right:0;left:82px;height:.5px;background:var(--linie)}
+.reihen small{display:block;color:var(--leise);font-size:15px;margin-top:2px}
+.mini{flex:none;width:54px;height:48px;border-radius:12px;padding:5px;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--t) var(--ton),var(--mix))}.mini img{width:54px;height:48px;object-fit:cover}
+.klein button{width:44px}.klein output{min-width:24px}
+.rand{display:flex;align-items:center;gap:4px}
+.fort{width:44px;height:44px;display:grid;place-items:center;color:var(--leise)}.fort svg{width:18px}
+.tag h2 small{white-space:nowrap;font-size:15px;font-weight:400;letter-spacing:0;color:var(--leise);margin-left:8px}
+.breit{width:100%;margin-top:26px}
+.dazu{display:flex;gap:10px;margin-top:14px}.dazu input{flex:1;height:44px;border:0;border-radius:12px;padding:0 14px;background:var(--fuell)}.dazu input::placeholder{color:var(--leise);opacity:1}.dazu .kn{min-height:44px;padding:0 16px}
+.werte{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:14px 16px}.werte dt{font-size:13px;color:var(--leise)}.werte dd{margin:0;font-weight:600}
+dialog{border:0;color:inherit;background:var(--bg);padding:8px 16px max(24px,env(safe-area-inset-bottom,0px));width:100%;max-width:560px;max-height:82vh;margin:auto auto 0;border-radius:26px 26px 0 0}
+dialog::backdrop{background:#00000066}dialog[open]{animation:hoch .28s cubic-bezier(.2,.9,.3,1)}@keyframes hoch{from{transform:translateY(60%)}}
+dialog header{display:flex;align-items:center;justify-content:space-between;min-height:56px}dialog h2{font-size:20px}dialog p{margin:4px 0 0}
+@media(min-width:801px){dialog{margin:auto;border-radius:26px}}
+.nrzeile{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.nrzeile .zur{gap:6px;font-size:15px}
 
 /* Kochmodus */
 .koch{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
@@ -159,11 +191,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:14px 16px;font:inher
 @keyframes puls{to{transform:scale(1.03)}}
 
 @media(max-width:800px){
+.werte{grid-template-columns:repeat(2,minmax(0,1fr))}
 .held .w{grid-template-columns:minmax(0,1fr);padding-block:10px 20px;gap:14px;min-height:0}
 .kopfteil{display:contents}.tisch{order:1;max-width:310px}.karte{order:2;padding:20px;border-radius:22px}
 .karte .kn,.nurpc,.uhr [data-plus]{display:none}
-.inhalt{grid-template-columns:minmax(0,1fr);padding-block:26px 110px}
-.mobil{display:block;position:fixed;z-index:4;inset:auto 0 0;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--linie)}
+.inhalt{grid-template-columns:minmax(0,1fr);padding-block:26px 160px}
+.mobil{display:block;position:fixed;z-index:4;inset:auto 16px calc(72px + env(safe-area-inset-bottom,0px))}.mobil .kn{box-shadow:0 6px 20px #00000038}
 .mobil .kn{width:100%}
 .schritt,.schritt.solo{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px}
 .koch header strong{display:none}
@@ -174,7 +207,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:14px 16px;font:inher
 </head>
 <body>
 <div id="app"><p class="w">Rezepte werden geladen …</p></div>
+<nav id="reiter" aria-label="Hauptbereiche"></nav>
 <div id="uhren" aria-live="polite"></div>
+<dialog id="blatt"></dialog>
 <!-- Zeitstempel, damit der Browser nie eine alte Rezeptliste aus seinem Zwischenspeicher nimmt; sw.js lässt ihn beim Speichern weg -->
 <script>document.write(`<script src="rezepte.js?${Date.now()}"><\/script>`)</script>
 <script>
@@ -186,7 +221,7 @@ const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").
 const MAX = 20, SPEICHER = "gut-gedeckt"; // früherer Name der Seite, nicht ändern: daran hängen gespeicherte Haken und Einstellungen
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
-let S = { personen: {}, variante: {}, haken: {}, stimme: {}, notiz: {}, gekocht: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
+let S = { personen: {}, variante: {}, haken: {}, stimme: {}, notiz: {}, gekocht: {}, plan: [], korb: [], extra: [], gekauft: {}, da: {}, zeit: 0, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
 S.q = "";
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
@@ -194,7 +229,7 @@ const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S));
 /* ---------- Hell oder dunkel: eigene Wahl, sonst wie das Gerät ---------- */
 const nacht = matchMedia("(prefers-color-scheme: dark)"), wurzel = document.documentElement;
 const stil = () => S.stil || { dark: "dunkel", light: "hell" }[wurzel.dataset.theme] || (nacht.matches ? "dunkel" : "hell");
-const faerben = () => { if (wurzel.dataset.stil !== stil()) wurzel.dataset.stil = stil(); document.querySelector("meta[name=theme-color]").content = stil() === "dunkel" ? "#000000" : "#f2f2f7"; const b = document.getElementById("stil"); if (b) b.setAttribute("aria-checked", stil() === "dunkel"); };
+const faerben = () => { if (wurzel.dataset.stil !== stil()) wurzel.dataset.stil = stil(); document.querySelector("meta[name=theme-color]").content = stil() === "dunkel" ? "#000000" : "#f2f2f7"; };
 faerben();
 nacht.addEventListener("change", faerben);
 new MutationObserver(faerben).observe(wurzel, { attributes: true, attributeFilter: ["data-theme"] });
@@ -202,7 +237,8 @@ new MutationObserver(faerben).observe(wurzel, { attributes: true, attributeFilte
 /* ---------- Rezept in gewählter Fassung ---------- */
 const fleischlos = k => k === "vegetarisch" || k === "vegan";
 const inVariante = r => !!r.variante && (S.variante[r.id] ?? (S.nurVeg && !fleischlos(r.kost)));
-const fassung = r => inVariante(r) ? { ...r, foto: null, ...r.variante } : r; // Foto der Basis nie für die Variante zeigen
+const alsFassung = (r, v) => v && r.variante ? { ...r, foto: null, ...r.variante } : r; // Foto der Basis nie für die Variante zeigen
+const fassung = r => alsFassung(r, inVariante(r));
 const personen = r => S.personen[r.id] || r.personen;
 
 /* ---------- Daumen: 1 = gut, -1 = schlecht, eine Stimme je Rezept und Gerät ---------- */
@@ -280,6 +316,7 @@ function teller(bild, samen) {
 /* ---------- Bibliothek ---------- */
 const HAK = `<span class="hak"><svg viewBox="0 0 16 16" fill="none" stroke="var(--aufakz)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.500 3.500 3.500L13 4.500"/></svg></span>`;
 const schalter = (id, an, text) => `<button class="schalter" role="switch" id="${id}" aria-checked="${an}"><i></i>${esc(text)}</button>`;
+const leute = n => `${n} ${n === 1 ? "Person" : "Personen"}`;
 const zahl = r => { const n = personen(r); return `<div class="zahl" role="group" aria-label="Personen"><button id="weniger" aria-label="Eine Person weniger" ${n <= 1 ? "disabled" : ""}>−</button><output>${n} ${n === 1 ? "Person" : "Personen"}</output><button id="mehr" aria-label="Eine Person mehr" ${n >= MAX ? "disabled" : ""}>+</button></div>`; };
 const passtVeg = r => fleischlos(r.kost) || fleischlos(r.variante?.kost);
 
@@ -304,14 +341,14 @@ function karte(r) {
   return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}${stimme(r) ? ` <span class="meine" role="img" aria-label="${stimme(r) > 0 ? "gefällt dir" : "gefällt dir nicht"}">${daumen(stimme(r) < 0)}</span>` : ""}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
 const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
-const HAUS = `<a class="zur" href="#" data-start aria-label="Startseite" title="Startseite"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg></a>`;
 const TEILEN = `<button class="zur" id="weitergeben" aria-label="Rezept teilen" title="Rezept teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.7l4 3.8M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>`;
 const gitter = rs => `<div class="gitter">${rs.map(karte).join("")}</div>`;
 const LEER = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
 const jeArt = rs => { const arten = {}; rs.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r))); return arten; };
 const auswahl = () => R.filter(r => (!S.nurVeg || passtVeg(r)) && treffer(r) !== null);
-function vorschlag() { // aus dem, was gerade in der Bibliothek zu sehen ist, nie zweimal dasselbe hintereinander
-  let rs = auswahl();
+const schnellGenug = r => !S.zeit || (S.nurVeg && passtVeg(r) && !fleischlos(r.kost) ? alsFassung(r, true) : fassung(r)).minuten <= S.zeit;
+function vorschlag() { // passend zu Zeit und „Vegetarisch“, nie zweimal dasselbe hintereinander
+  let rs = auswahl().filter(schnellGenug);
   if (rs.length > 1) rs = rs.filter(r => r.id !== S.zufall);
   if (!rs.length) return;
   const los = rs.map(r => 1 + (gekocht(r).length ? Math.min(30, tageHer(gekocht(r).at(-1))) : 30)); // länger nicht gekocht: größere Chance
@@ -337,33 +374,156 @@ function artSeite(art) { // eigene Unterseite, damit klar ist, dass man eine Ebe
 }
 function bibliothek() {
   document.title = "Rezepte"; S.von = "#"; S.zufall = "";
-  app.innerHTML = `<div class="w"><header class="kopf"><h1>Rezepte</h1>${schalter("stil", stil() === "dunkel", "Dunkel")}<div class="sucht"><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"><button class="kn" id="zufall" aria-label="Was koche ich heute? Zufälliges Rezept"><span>Was <span class="nurpc">koche ich </span>heute?</span></button></div></header>
+  app.innerHTML = `<div class="w"><header class="kopf"><h1>Rezepte</h1><input class="suche" id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" value="${esc(S.q)}" autocomplete="off"></header>
   <div class="leiste">${schalter("nurveg", S.nurVeg, "Vegetarisch")}<label><span class="sr">Sortieren</span><select id="sort">${[["art", "Nach Art"], ["beste", "Beste zuerst"], ["az", "A bis Z"], ["schnell", "Schnellste zuerst"], ["neu", "Neueste zuerst"]].map(([k, t]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><main id="liste"></main></div>`;
   liste();
 }
 
-/* ---------- Einkaufsliste: alles ohne Haken, Leitungswasser zählt nicht ---------- */
-const offen = r => fassung(r).zutaten.filter(z => !S.haken[r.id]?.[z.id] && !/^Wasser\b/.test(z.name));
-const einkauf = r => { const n = personen(r); return `${fassung(r).titel} (${n} ${n === 1 ? "Person" : "Personen"})\n` + offen(r).map(z => { const f = faktor(r), a = zeile(z.einheit || !z.menge ? z : { ...z, menge: Math.ceil(z.menge * f - 1e-9) / f }, f), /* ganze Eier kaufen */ zusatz = [z.oder && a.notiz.split(", ")[0], z.optional && "optional"].filter(Boolean).join(", "); return `- ${a.m} ${a.name}${zusatz ? ` (${zusatz})` : ""}`; }).join("\n"); };
+/* ---------- Einkaufsliste: Zutaten aller Rezepte im Korb, gleiche zusammengezählt. Leitungswasser zählt nicht ---------- */
+const kaufbar = z => !/^Wasser\b/.test(z.name);
+const offen = r => fassung(r).zutaten.filter(z => kaufbar(z) && !S.haken[r.id]?.[z.id]);
+const imKorb = r => S.korb.find(e => !e.plan && e.id === r.id && e.v === inVariante(r));
+const eintrag = r => ({ id: r.id, v: inVariante(r), n: personen(r), ohne: fassung(r).zutaten.filter(z => S.haken[r.id]?.[z.id]).map(z => z.id) });
+const zutatenVon = e => { const r = R.find(x => x.id === e.id); return r ? alsFassung(r, e.v).zutaten.filter(z => kaufbar(z) && !e.ohne.includes(z.id)).map(z => [z, e.n / r.personen]) : []; };
+const wieder = e => zutatenVon(e).forEach(([z]) => delete S.gekauft[schlicht(z.name)]); // kommt etwas dazu, muss die Zutat wieder auf die Liste
+function posten() {
+  const p = new Map();
+  for (const [z, f] of S.korb.flatMap(zutatenVon)) {
+    const k = schlicht(z.name), x = p.get(k) || p.set(k, { k, z, m: {}, optional: true, oder: "" }).get(k), e = z.einheit === "EL" ? "TL" : z.einheit || "";
+    if (z.menge) x.m[e] = (x.m[e] || 0) + z.menge * f * (z.einheit === "EL" ? 3 : 1);
+    if (z.plural) x.z = z;
+    if (!z.optional) x.optional = false;
+    if (z.oder) x.oder = "oder " + z.oder.name;
+  }
+  return [...p.values()].map(x => {
+    const a = Object.entries(x.m).map(([einheit, n]) => menge({ ...x.z, einheit, menge: einheit ? n : Math.ceil(n - 1e-9) }, 1)); // ganze Eier kaufen
+    return { k: x.k, m: a.map(y => y.m).join(" + "), name: a.at(-1)?.name || x.z.name, notiz: [x.oder, x.optional && "optional"].filter(Boolean).join(", "), ok: !!S.gekauft[x.k] };
+  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+const nochKaufen = () => posten().filter(p => !p.ok).length + S.extra.filter(x => !x.ok).length;
+const einkauf = () => "Einkaufsliste\n" + [...posten().filter(p => !p.ok).map(p => `- ${`${p.m} ${p.name}`.trim()}${p.notiz ? ` (${p.notiz})` : ""}`), ...S.extra.filter(x => !x.ok).map(x => "- " + x.t)].join("\n");
+
+/* ---------- Seiten der Leiste unten ---------- */
+const REITER = [
+  ["", "Rezepte", `<path d="M12 6.5C10 4.7 7 4.2 3.5 4.500v13.500c3.5-.3 6.5.2 8.5 2 2-1.8 5-2.3 8.5-2V4.500C17 4.2 14 4.7 12 6.500ZM12 6.500V20"/>`],
+  ["ideen", "Ideen", `<path d="M9 17.500h6M10 21h4M9 17.500c0-2.5-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5.5-3 8"/>`],
+  ["plan", "Wochenplan", `<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.800V6.500M16 2.800V6.5"/>`],
+  ["einkauf", "Einkauf", `<path d="M2.5 4H5l2.5 11.500h10.500L20.5 8H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>`],
+  ["mehr", "Mehr", `<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/>`]];
+function reiter() {
+  const { k, seite } = ort(), an = seite || (REITER.some(([id]) => id && S.von === "#" + id) ? S.von.slice(1) : ""), n = nochKaufen(), nav = document.getElementById("reiter");
+  nav.hidden = k;
+  nav.innerHTML = REITER.map(([id, name, d]) => `<a href="#${id}" ${id ? "" : "data-start"} ${id === an ? 'aria-current="page"' : ""}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${id === "einkauf" && n ? `<i>${n}<span class="sr"> offen</span></i>` : ""}</span>${name}</a>`).join("");
+}
+const haeufig = /^(salz|pfeffer|(neutrales )?ol|zucker)$/; // hat man immer da
+const seite = (id, titel, inhalt) => { document.title = titel; S.von = "#" + id; S.zufall = ""; S.q = ""; app.innerHTML = `<main class="w unterseite reiterseite"><h1>${titel}</h1>${inhalt}</main>`; };
+
+let alleZutaten = false;
+function ideen() {
+  const da = auswahl().filter(schnellGenug), zutaten = new Map();
+  for (const r of R) for (const v of new Set([r, alsFassung(r, true)])) if (!S.nurVeg || fleischlos(v.kost)) for (const k of new Set(v.zutaten.filter(z => kaufbar(z) && !haeufig.test(schlicht(z.name))).map(z => schlicht(z.name)))) {
+    const z = v.zutaten.find(x => schlicht(x.name) === k), x = zutaten.get(k) || zutaten.set(k, { k, name: z.plural || z.name, in: new Set() }).get(k); x.in.add(r.id);
+  }
+  const chips = [...zutaten.values()].sort((a, b) => b.in.size - a.in.size || a.name.localeCompare(b.name, "de")), gewaehlt = chips.filter(c => S.da[c.k]), sichtbar = alleZutaten ? chips : chips.filter((c, i) => i < 12 || S.da[c.k]);
+  const funde = !gewaehlt.length ? [] : R.flatMap(r => {
+    const f = [false, true].filter(v => (!v || r.variante) && (!S.nurVeg || fleischlos(alsFassung(r, v).kost)) && (!S.zeit || alsFassung(r, v).minuten <= S.zeit)).map(v => {
+      const zs = alsFassung(r, v).zutaten.filter(z => kaufbar(z) && !z.optional && !haeufig.test(schlicht(z.name))), fehlt = zs.filter(z => !S.da[schlicht(z.name)]);
+      return { r, v, fehlt, da: zs.length - fehlt.length };
+    }).filter(x => x.da).sort((a, b) => a.fehlt.length - b.fehlt.length || b.da - a.da);
+    return f.slice(0, 1);
+  }).sort((a, b) => a.fehlt.length - b.fehlt.length || b.da - a.da);
+  seite("ideen", "Ideen", `<h2>Was koche ich heute?</h2><div class="block polster"><div class="segment" role="group" aria-label="Zeit">${[[0, "Egal"], [20, "20 Min."], [40, "40 Min."], [60, "1 Std."]].map(([n, t]) => `<button id="zeit-${n}" data-zeit="${n}" aria-pressed="${S.zeit === n}" ${n ? `aria-label="Höchstens ${t}"` : ""}>${t}</button>`).join("")}</div>
+  ${schalter("nurveg", S.nurVeg, "Nur vegetarisch")}<button class="kn" id="zufall" ${da.length ? "" : "disabled"}>${da.length ? "Rezept vorschlagen" : "Kein Rezept so schnell"}</button></div>
+  ${S.zeit && da.length ? `<p class="tun">${da.length === 1 ? "Ein Rezept passt" : `${da.length} Rezepte passen`} in ${S.zeit === 60 ? "eine Stunde" : S.zeit + " Minuten"}.</p>` : ""}
+  <div class="regalkopf"><h2>Was ist noch da?</h2>${gewaehlt.length ? `<button class="zur" id="dasweg">Auswahl löschen</button>` : ""}</div>
+  <div class="chips">${sichtbar.map(c => `<button id="da-${esc(c.k.replace(/[^a-z]/g, ""))}" data-da="${esc(c.k)}" aria-pressed="${!!S.da[c.k]}">${esc(c.name)}</button>`).join("")}${chips.length > 12 ? `<button class="mehrda" id="allezutaten">${alleZutaten ? "Weniger zeigen" : `Alle ${chips.length} zeigen`}</button>` : ""}</div>
+  ${gewaehlt.length ? funde.length ? `<ul class="block reihen">${funde.map(({ r, v, fehlt }) => `<li><a href="#${r.id}${r.variante ? v ? "-variante" : "-original" : ""}"><span class="mini" style="--t:${esc(r.tuch)}">${mini(alsFassung(r, v), r.id)}</span><span>${esc(alsFassung(r, v).titel)}<small>${fehlt.length ? "Fehlt noch: " + esc(fehlt.map(z => z.plural && z.menge > 1 ? z.plural : z.name).join(", ")) : "Du hast alles da"}</small></span></a></li>`).join("")}</ul>` : `<p class="tun">Dazu passt mit Zeit und Filter oben kein Rezept.</p>` : `<p class="tun">Tippe an, was du da hast. Salz, Pfeffer, Öl und Zucker setze ich voraus.</p>`}`);
+}
+const mini = (v, id) => v.foto ? `<img src="${esc(v.foto)}" alt="">` : teller(v.bild, id);
+
+/* Wochenplan: die nächsten sieben Tage ab heute, Vergangenes fällt heraus */
+const tage = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + i); return [d.toLocaleDateString("sv"), i === 0 ? "Heute" : i === 1 ? "Morgen" : d.toLocaleDateString("de", { weekday: "long" }), d.toLocaleDateString("de", { day: "numeric", month: "long" })]; });
+const stepper = (art, i, n) => `<div class="zahl klein" role="group" aria-label="Personen"><button id="${art}m-${i}" data-n="${art},${i},-1" aria-label="Eine Person weniger" ${n <= 1 ? "disabled" : ""}>−</button><output aria-label="${leute(n)}">${n}</output><button id="${art}p-${i}" data-n="${art},${i},1" aria-label="Eine Person mehr" ${n >= MAX ? "disabled" : ""}>+</button></div>`;
+const gericht = (art, e, i) => { const r = R.find(x => x.id === e.id), v = alsFassung(r, e.v); return `<li><a href="#${r.id}${r.variante ? e.v ? "-variante" : "-original" : ""}"><span class="mini" style="--t:${esc(r.tuch)}">${mini(v, r.id)}</span><span>${esc(v.titel)}</span></a><span class="rand">${stepper(art, i, e.n)}<button class="fort" data-weg="${art},${i}" aria-label="${esc(v.titel)} entfernen">${KREUZ}</button></span></li>`; };
+const KREUZ = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>`;
+function plan() {
+  const t = tage();
+  seite("plan", "Wochenplan", `<p class="tun">Leg Gerichte auf Tage und übernimm alles auf die Einkaufsliste.</p>${t.map(([d, name, datum]) => `<section class="tag"><div class="regalkopf"><h2>${name}<small>${datum}</small></h2><button class="zur" data-tag="${d}" id="tag-${d}" aria-label="Gericht für ${name} hinzufügen">Hinzufügen</button></div>${S.plan.some(e => e.d === d) ? `<ul class="block reihen">${S.plan.map((e, i) => e.d === d ? gericht("plan", e, i) : "").join("")}</ul>` : ""}</section>`).join("")}
+  ${S.plan.length ? `<button class="kn breit" id="planliste">Alles auf die Einkaufsliste</button><p class="tun">Ersetzt, was schon aus dem Wochenplan auf der Liste steht.</p>` : ""}`);
+}
+function einkaufen() {
+  const ps = posten(), leer = !ps.length && !S.extra.length && !S.korb.length;
+  const reihe = (id, daten, ok, m, name, notiz) => `<li><button role="checkbox" id="${id}" ${daten} aria-checked="${ok}">${HAK}<b>${esc(m)}</b><span>${esc(name)}${notiz ? `<small>${esc(notiz)}</small>` : ""}</span></button></li>`;
+  seite("einkauf", "Einkauf", `<form class="dazu" id="dazu"><input id="artikel" maxlength="80" placeholder="Eigener Artikel" aria-label="Eigenen Artikel hinzufügen" autocomplete="off" enterkeyhint="done"><button class="kn zwei">Hinzufügen</button></form>
+  ${leer ? `<div class="leer"><h2>Die Liste ist leer</h2><p>Öffne ein Rezept und tippe unter den Zutaten auf „Auf die Einkaufsliste“. Mehrere Rezepte werden zusammengezählt.</p></div>` : ""}
+  ${S.korb.length ? `<h2>Gerichte</h2><ul class="block reihen">${S.korb.map((e, i) => gericht("korb", e, i)).join("")}</ul>` : ""}
+  ${ps.length || S.extra.length ? `<h2>Zu kaufen</h2><div class="zut"><ul>${ps.map((p, i) => reihe("p-" + i, `data-gekauft="${esc(p.k)}"`, p.ok, p.m, p.name, p.notiz)).join("")}${S.extra.map((x, i) => reihe("x-" + i, `data-extra="${i}"`, x.ok, "", x.t, "")).join("")}</ul></div>` : ""}
+  ${leer ? "" : `<div class="unter"><button class="kn" id="teilen" ${nochKaufen() ? "" : "disabled"}>Liste ${navigator.share ? "teilen" : "kopieren"}</button><button class="kn zwei" id="leeren">Liste leeren</button></div>`}`);
+}
+function mehrSeite() {
+  const anzahl = [[Object.keys(S.notiz).length, "Notiz", "Notizen"], [Object.keys(S.stimme).length, "Daumen", "Daumen"], [Object.keys(S.gekocht).length, "gekochtes Rezept", "gekochte Rezepte"]].filter(x => x[0]).map(([n, e, m]) => `${n} ${n === 1 ? e : m}`).join(", ");
+  seite("mehr", "Mehr", `<h2>Aussehen</h2><div class="block polster"><div class="segment" role="group" aria-label="Aussehen">${[["", "Automatisch"], ["hell", "Hell"], ["dunkel", "Dunkel"]].map(([w, t]) => `<button id="stil-${w}" data-stilwahl="${w}" aria-pressed="${S.stil === w}">${t}</button>`).join("")}</div></div>
+  <p class="tun">Automatisch richtet sich nach deinem Gerät.</p>
+  <h2>Sicherung</h2><div class="block polster"><button class="kn" id="sichern">Sicherung speichern</button><button class="kn zwei" id="laden">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></div>
+  <p class="tun" id="meldung" role="status">${anzahl ? `Auf diesem Gerät: ${anzahl}. ` : ""}Notizen, Daumen, Wochenplan, Einkaufsliste und Haken liegen nur auf diesem Gerät. Speichere sie als Datei, etwa in iCloud Drive, und lade sie auf einem anderen Gerät wieder.</p>`);
+}
+
+/* ---------- Sicherung: eine Datei mit allem, was nur auf diesem Gerät liegt ---------- */
+const TEILE = ["personen", "variante", "haken", "stimme", "notiz", "gekocht", "plan", "korb", "extra", "gekauft", "sort", "stil"];
+function pruefeSicherung(roh) { // nur bekannte Felder im richtigen Format übernehmen, die Datei könnte beschädigt sein
+  const d = JSON.parse(roh); if (d?.art !== "rezepte-sicherung" || !d.stand) throw 0;
+  const s = d.stand, wahr = v => v === true ? true : undefined, tag = v => /^\d{4}-\d\d-\d\d$/.test(v), zahlVon = v => Number.isInteger(v) && v >= 1 && v <= MAX ? v : undefined;
+  const objekt = (o, f) => Object.fromEntries(Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {}).map(([k, v]) => [k, f(v)]).filter(x => x[1] !== undefined));
+  const liste = (l, f) => (Array.isArray(l) ? l : []).map(x => x && typeof x === "object" ? f(x) : null).filter(Boolean);
+  const essen = e => R.some(r => r.id === e.id) && zahlVon(e.n) ? { id: e.id, v: e.v === true, n: e.n } : null;
+  return { am: String(d.am || ""), stand: {
+    personen: objekt(s.personen, zahlVon), variante: objekt(s.variante, v => typeof v === "boolean" ? v : undefined), haken: objekt(s.haken, v => objekt(v, wahr)),
+    stimme: objekt(s.stimme, v => v === 1 || v === -1 ? v : undefined), notiz: objekt(s.notiz, v => typeof v === "string" && v.trim() ? v.slice(0, 2000) : undefined),
+    gekocht: objekt(s.gekocht, v => { const t = Array.isArray(v) ? v.filter(tag).sort() : []; return t.length ? t : undefined; }),
+    plan: liste(s.plan, e => tag(e.d) && essen(e) ? { d: e.d, ...essen(e) } : null),
+    korb: liste(s.korb, e => essen(e) && { ...essen(e), ohne: Array.isArray(e.ohne) ? e.ohne.filter(x => typeof x === "string") : [], ...(e.plan === true ? { plan: true } : {}) }),
+    extra: liste(s.extra, x => typeof x.t === "string" && x.t.trim() ? { t: x.t.slice(0, 80), ok: x.ok === true } : null), gekauft: objekt(s.gekauft, wahr),
+    sort: ["art", "beste", "az", "schnell", "neu"].includes(s.sort) ? s.sort : "art", stil: ["hell", "dunkel"].includes(s.stil) ? s.stil : "" } };
+}
+const melden = t => { const m = document.getElementById("meldung"); if (m) m.textContent = t; };
+async function sicherungSpeichern() {
+  const datei = new File([JSON.stringify({ art: "rezepte-sicherung", am: heute(), stand: Object.fromEntries(TEILE.map(k => [k, S[k]])) }, null, 1)], `rezepte-sicherung-${heute()}.json`, { type: "application/json" });
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [datei] })) { // am Handy: „In Dateien sichern“
+    try { await navigator.share({ files: [datei] }); return melden("Sicherung übergeben."); } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = datei.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+  melden(`Gespeichert als ${datei.name}.`);
+}
+async function sicherungLaden(datei) {
+  let neu; try { neu = pruefeSicherung(await datei.text()); } catch { return melden("Das ist keine Sicherung dieser Seite. Es wurde nichts geändert."); }
+  const n = Object.keys(neu.stand.notiz).length, d = Object.keys(neu.stand.stimme).length;
+  blatt("Sicherung laden?", `<p>Die Datei${/^\d{4}-\d\d-\d\d$/.test(neu.am) ? ` vom ${neu.am.split("-").reverse().join(".")}` : ""} enthält ${n} ${n === 1 ? "Notiz" : "Notizen"} und ${d} Daumen. Sie ersetzt alles, was auf diesem Gerät gespeichert ist.</p><button class="kn breit" id="ersetzen">Ersetzen</button>`);
+  document.getElementById("ersetzen").onclick = () => { Object.assign(S, neu.stand); blattZu(); faerben(); zeigen(); melden("Sicherung geladen."); };
+}
+
+/* ---------- Blatt, das von unten kommt ---------- */
+const dlg = document.getElementById("blatt"), blattZu = () => { if (dlg.open) dlg.close(); };
+function blatt(titel, inhalt) { dlg.innerHTML = `<header><h2>${esc(titel)}</h2><button class="zur" id="blattzu">Abbrechen</button></header>${inhalt}`; dlg.showModal(); dlg.scrollTop = 0; }
+const gerichtWaehlen = d => blatt("Gericht wählen", `<ul class="block reihen">${[...R].sort(abc).flatMap(r => [false, true].filter(v => (!v || r.variante) && (!S.nurVeg || fleischlos(alsFassung(r, v).kost))).map(v => `<li><button data-einplanen="${d},${r.id},${v ? 1 : 0}"><span class="mini" style="--t:${esc(r.tuch)}">${mini(alsFassung(r, v), r.id)}</span><span>${esc(alsFassung(r, v).titel)}<small>${esc(alsFassung(r, v).zeiten[0].join(" "))}</small></span></button></li>`)).join("")}</ul>`);
 
 /* ---------- Rezeptseite ---------- */
 const nutzt = (v, s) => [...new Set([...s.text.matchAll(/\{([a-z]+)\}/g)].map(m => m[1]))].map(id => v.zutaten.find(z => z.id === id)).filter(Boolean);
 const text = (v, s, f) => esc(s.text).replace(/\{([a-z]+)\}/g, (_, id) => { const z = v.zutaten.find(x => x.id === id); if (!z) return ""; const a = menge(z, f); return `<b>${esc(`${a.m} ${a.name}`.trim())}</b>${z.optional ? " (optional)" : ""}`; });
 const hinweis = r => r.mehr && personen(r) >= r.mehr.ab ? r.mehr.text : "";
 function rezept(r) {
-  const v = fassung(r), n = personen(r), f = faktor(r), haken = S.haken[r.id] || {};
+  const v = fassung(r), n = personen(r), f = faktor(r), haken = S.haken[r.id] || {}, gleich = JSON.stringify(imKorb(r)) === JSON.stringify(eintrag(r));
   document.title = v.titel;
   const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
   const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
-  app.innerHTML = leiste(v.titel, `<div class="rechts">${S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : ""}${TEILEN}</div>`) + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
+  app.innerHTML = leiste(v.titel, `<div class="rechts">${S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : ""}${TEILEN}</div>`) + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
   <div class="steuer">${zahl(r)}${wahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
   <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
-  <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter"><button class="kn zwei" id="teilen" ${offen(r).length ? "" : "disabled"}>Einkaufsliste ${navigator.share ? "teilen" : "kopieren"}</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div>${fuerDich(r)}</section>
+  <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter">${gleich ? `<a class="kn zwei" href="#einkauf">Einkaufsliste ansehen</a>` : `<button class="kn zwei" id="aufliste" ${offen(r).length ? "" : "disabled"}>${imKorb(r) ? "Einkaufsliste aktualisieren" : "Auf die Einkaufsliste"}</button>`}${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div>${fuerDich(r)}</section>
   <section><h2>Zubereitung</h2>${hinweis(r) ? `<p class="hinweis">${esc(hinweis(r))}</p>` : ""}<ol class="steps">${v.schritte.map(s => `<li><div><h3>${esc(s.titel)}</h3><p>${text(v, s, f)}</p>${s.timer ? `<p class="mengen">${dauer(s.timer)}</p>` : ""}</div></li>`).join("")}</ol>
-  <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></section></main>
+  <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}${v.naehrwerte ? `<div><h2>Nährwerte pro Portion</h2><dl class="block werte">${[["Kalorien", "kcal", " kcal"], ["Eiweiß", "eiweiss", " g"], ["Kohlenhydrate", "kohlenhydrate", " g"], ["Fett", "fett", " g"]].map(([t, k, e]) => `<div><dt>${t}</dt><dd>${v.naehrwerte[k]}${e}</dd></div>`).join("")}</dl><p class="tun">Geschätzt. Marke und genaue Menge verschieben die Werte.</p></div>` : ""}</div></section></main>
   <div class="mobil"><a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>`;
 }
 
@@ -377,9 +537,23 @@ function kochen(r) {
   const zs = nutzt(v, s), lauf = S.timer.findIndex(t => t.k === r.id + ":" + s.titel);
   app.innerHTML = `<div class="koch"><header><a class="kn zwei" href="#${r.id}">Beenden</a><strong>${esc(v.titel)}</strong>${zahl(r)}</header>
   <div class="balken">${v.schritte.map((x, j) => `<button id="s-${j}" data-schritt="${j}" class="${j <= i ? "da" : ""}" aria-label="Schritt ${j + 1}: ${esc(x.titel)}" ${j === i ? 'aria-current="step"' : ""}></button>`).join("")}</div>
-  <main><div class="schritt ${zs.length ? "" : "solo"}"><div><p class="nr">Schritt ${i + 1} von ${n}</p><h2>${esc(s.titel)}</h2>${!i && S.notiz[r.id] ? `<p class="hinweis"><b>Deine Notiz:</b> ${esc(S.notiz[r.id])}</p>` : ""}<p class="txt">${text(v, s, f)}</p>${s.timer ? `<div id="gross" data-k="${esc(r.id + ":" + s.titel)}">${lauf < 0 ? `<button class="kn" id="timer">Timer starten: ${dauer(s.timer)}</button>` : ""}</div>${iphone ? `<details class="iph"><summary>Lieber die iPhone-Uhr nehmen</summary><a class="kn zwei" href="shortcuts://run-shortcut?name=Kochtimer&input=text&text=${s.timer}">In der iPhone-Uhr starten</a><p>Klingelt auch bei gesperrtem Handy. Einmalig einrichten: In der App „Kurzbefehle“ einen neuen Kurzbefehl mit dem Namen „Kochtimer“ anlegen, die Aktion „Timer starten“ hinzufügen, als Dauer die „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“.</p></details>` : ""}` : ""}${hinweis(r) && r.mehr.bei.some(w => s.titel.includes(w)) ? `<p class="mengen">${esc(hinweis(r))}</p>` : ""}</div>
+  <main><div class="schritt ${zs.length ? "" : "solo"}"><div><div class="nrzeile"><p class="nr">Schritt ${i + 1} von ${n}</p>${stimmeDa ? `<button class="zur" id="vorlesen" aria-pressed="${vorlesen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19Z"/>${vorlesen ? '<path d="M15 9a4.5 4.5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/>' : ""}</svg>${vorlesen ? "Vorlesen aus" : "Vorlesen"}</button>` : ""}</div><h2>${esc(s.titel)}</h2>${!i && S.notiz[r.id] ? `<p class="hinweis"><b>Deine Notiz:</b> ${esc(S.notiz[r.id])}</p>` : ""}<p class="txt">${text(v, s, f)}</p>${s.timer ? `<div id="gross" data-k="${esc(r.id + ":" + s.titel)}">${lauf < 0 ? `<button class="kn" id="timer">Timer starten: ${dauer(s.timer)}</button>` : ""}</div>${iphone ? `<details class="iph"><summary>Lieber die iPhone-Uhr nehmen</summary><a class="kn zwei" href="shortcuts://run-shortcut?name=Kochtimer&input=text&text=${s.timer}">In der iPhone-Uhr starten</a><p>Klingelt auch bei gesperrtem Handy. Einmalig einrichten: In der App „Kurzbefehle“ einen neuen Kurzbefehl mit dem Namen „Kochtimer“ anlegen, die Aktion „Timer starten“ hinzufügen, als Dauer die „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“.</p></details>` : ""}` : ""}${hinweis(r) && r.mehr.bei.some(w => s.titel.includes(w)) ? `<p class="mengen">${esc(hinweis(r))}</p>` : ""}</div>
   ${zs.length ? `<div class="brauch"><h3>Dafür brauchst du</h3><ul>${zs.map(z => { const a = zeile(z, f); return `<li><b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></li>`; }).join("")}</ul></div>` : ""}</div></main>
   <footer><button class="kn zwei" id="vor" ${i ? "" : "disabled"}>Zurück</button><button class="kn" id="weiter">${i === n - 1 ? "Fertig, guten Appetit" : "Weiter"}</button></footer></div>`;
+}
+/* Vorlesen: nur auf Wunsch, bei jedem neuen Schritt, endet mit dem Kochmodus */
+const stimmeDa = "speechSynthesis" in window;
+let vorlesen = false, gelesen = "";
+const sprechbar = t => t.replace(/(\d|[½¼¾⅓⅔]) ?(kg|g|ml|l|EL|TL)(?![\wäöü])/g, (_, z, e) => `${z} ${{ kg: "Kilo", g: "Gramm", ml: "Milliliter", l: "Liter", EL: "Esslöffel", TL: "Teelöffel" }[e]}`).replace(/Min\./g, "Minuten").replace(/Sek\./g, "Sekunden").replace(/ca\./g, "circa").replace(/ – /g, ", ");
+function lesen() {
+  if (!stimmeDa) return;
+  const { r, k } = ort();
+  if (!k || !vorlesen) { if (gelesen || vorlesen) speechSynthesis.cancel(); gelesen = ""; if (!k) vorlesen = false; return; }
+  const s = document.querySelector(".schritt h2").textContent + ". " + document.querySelector(".schritt .txt").textContent, marke = r.id + S.schritt[r.id] + s;
+  if (marke === gelesen) return;
+  gelesen = marke; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(sprechbar(s)), de = speechSynthesis.getVoices().find(v => v.lang.startsWith("de"));
+  u.lang = "de-DE"; if (de) u.voice = de; speechSynthesis.speak(u);
 }
 function gehe(d) {
   const { r } = ort(), n = fassung(r).schritte.length, j = (S.schritt[r.id] || 0) + d;
@@ -422,7 +596,7 @@ function ticken() {
 setInterval(ticken, 250);
 
 /* ---------- Zurück aus dem Hintergrund: gibt es eine neuere Fassung? Nie im Kochmodus, bei laufendem Timer oder beim Tippen ---------- */
-const stoert = () => ort().k || S.timer.length > 0 || /^(suche|notiz)$/.test(document.activeElement?.id) || document.visibilityState !== "visible";
+const stoert = () => ort().k || S.timer.length > 0 || dlg.open || vorlesen || /^(suche|notiz|artikel)$/.test(document.activeElement?.id) || document.visibilityState !== "visible";
 let schaut = false;
 async function nachsehen() {
   if (schaut || self !== top || !location.protocol.startsWith("http") || stoert()) return;
@@ -439,22 +613,26 @@ async function nachsehen() {
 }
 
 /* ---------- Wege und Ereignisse ---------- */
+const SEITEN = { ideen, plan, einkauf: einkaufen, mehr: mehrSeite };
 function ort() {
   const h = decodeURIComponent(location.hash.slice(1)), k = h.endsWith("-kochen"), r = R.find(x => x.id === (k ? h.slice(0, -7) : h));
-  return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "" };
+  return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "", seite: !r && SEITEN[h] ? h : "" };
 }
 let letzte = null, kochte = false;
 const stelle = {};
 function zeigen() {
-  const mit = R.find(x => x.variante && location.hash === `#${x.id}-variante`); // geteilter Link auf die vegetarische oder vegane Fassung
-  if (mit) { S.variante[mit.id] = true; history.replaceState(null, "", "#" + mit.id); }
-  const { r, k, art } = ort(), hier = location.hash, fokus = document.activeElement?.id;
-  if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else bibliothek();
+  const mit = R.find(x => x.variante && [`#${x.id}-variante`, `#${x.id}-original`].includes(location.hash)); // Link auf eine bestimmte Fassung
+  if (mit) { S.variante[mit.id] = location.hash.endsWith("-variante"); history.replaceState(null, "", "#" + mit.id); }
+  S.plan = S.plan.filter(e => e.d >= heute() && R.some(x => x.id === e.id)); S.korb = S.korb.filter(e => R.some(x => x.id === e.id));
+  const { r, k, art, seite: s } = ort(), hier = location.hash, fokus = document.activeElement?.id;
+  if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else if (s) SEITEN[s](); else bibliothek();
+  if (hier !== letzte) blattZu();
+  reiter(); lesen();
   wachbleiben(k);
   if (kochte && !k) setTimeout(nachsehen);
   kochte = k;
   document.documentElement.style.overflow = k ? "hidden" : "";
-  uhren.style.bottom = k || (r && innerWidth <= 800) ? "92px" : "18px";
+  uhren.style.bottom = k ? "92px" : r && innerWidth <= 800 ? "146px" : "82px";
   if (hier !== letzte) { scrollTo(0, 0); letzte = hier; } else if (fokus) document.getElementById(fokus)?.focus({ preventScroll: true });
   wachsen(); sichern(); ticken();
 }
@@ -476,7 +654,24 @@ document.addEventListener("click", e => {
   if (d.aus) { S.timer.splice(d.aus, 1); return r ? zeigen() : (sichern(), ticken()); }
   if (b.id === "zufall") return vorschlag();
   if (b.id === "sucheweg") { S.q = ""; return zeigen(); }
-  if (b.id === "stil") { S.stil = stil() === "dunkel" ? "hell" : "dunkel"; sichern(); return faerben(); }
+  if ("stilwahl" in d) { S.stil = d.stilwahl; faerben(); return zeigen(); }
+  if (d.zeit) { S.zeit = +d.zeit; return zeigen(); }
+  if (d.da) { if (S.da[d.da]) delete S.da[d.da]; else S.da[d.da] = true; return zeigen(); }
+  if (b.id === "allezutaten") { alleZutaten = !alleZutaten; return zeigen(); }
+  if (b.id === "dasweg") { S.da = {}; return zeigen(); }
+  if (b.id === "blattzu") return blattZu();
+  if (d.tag) return gerichtWaehlen(d.tag);
+  if (d.einplanen) { const [tag, id, v] = d.einplanen.split(","), x = R.find(y => y.id === id); S.plan.push({ d: tag, id, v: v === "1", n: personen(x) }); blattZu(); return zeigen(); }
+  if (d.n) { const [art, i, um] = d.n.split(","), e = S[art][i]; e.n = Math.min(MAX, Math.max(1, e.n + +um)); if (art === "korb" && um > 0) wieder(e); return zeigen(); }
+  if (d.weg) { const [art, i] = d.weg.split(","); S[art].splice(i, 1); return zeigen(); }
+  if (b.id === "planliste") { S.korb = S.korb.filter(e => !e.plan); for (const { id, v, n } of S.plan) { const e = { id, v, n, ohne: [], plan: true }; S.korb.push(e); wieder(e); } location.hash = "einkauf"; return; }
+  if (d.gekauft) { if (S.gekauft[d.gekauft]) delete S.gekauft[d.gekauft]; else S.gekauft[d.gekauft] = true; return zeigen(); }
+  if (d.extra) { S.extra[d.extra].ok = !S.extra[d.extra].ok; return zeigen(); }
+  if (b.id === "leeren") { blatt("Liste leeren?", `<p>Alle Gerichte und eigenen Artikel verschwinden von der Einkaufsliste.</p><button class="kn breit" id="leerenja">Liste leeren</button>`); return; }
+  if (b.id === "leerenja") { S.korb = []; S.extra = []; S.gekauft = {}; blattZu(); return zeigen(); }
+  if (b.id === "teilen") return teile(b, { text: einkauf() });
+  if (b.id === "sichern") return void sicherungSpeichern();
+  if (b.id === "laden") return document.getElementById("datei").click();
   if (b.id === "nurveg") { S.nurVeg = !S.nurVeg; R.forEach(x => { if (!fleischlos(x.kost)) delete S.variante[x.id]; }); return zeigen(); }
   if (b.id === "alles") { S.q = ""; S.nurVeg = false; history.pushState(null, "", "#"); return zeigen(); }
   if (!r) return;
@@ -486,7 +681,8 @@ document.addEventListener("click", e => {
   if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
   if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
   if (b.id === "gekocht") { kochtag(r, gekocht(r).at(-1) !== heute()); return zeigen(); }
-  if (b.id === "teilen") return teile(b, { text: einkauf(r) });
+  if (b.id === "aufliste") { const alt = imKorb(r), e = eintrag(r); if (alt) S.korb[S.korb.indexOf(alt)] = e; else S.korb.push(e); wieder(e); return zeigen(); }
+  if (b.id === "vorlesen") { vorlesen = !vorlesen; return zeigen(); }
   if (b.id === "weitergeben") return teile(b, { title: fassung(r).titel, url: location.href.split("#")[0] + `#${r.id}${inVariante(r) ? "-variante" : ""}` });
   if (d.schritt) { S.schritt[r.id] = +d.schritt; return zeigen(); }
   if (b.id === "vor") return gehe(-1);
@@ -500,7 +696,17 @@ document.addEventListener("click", e => {
 document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); }
   if (e.target.id === "notiz") { const { r } = ort(), t = e.target.value; if (t.trim()) S.notiz[r.id] = t; else delete S.notiz[r.id]; wachsen(); sichern(); }
 });
-document.addEventListener("change", e => { if (e.target.id === "sort") { S.sort = e.target.value; sichern(); liste(); } });
+document.addEventListener("submit", e => {
+  e.preventDefault(); if (e.target.id !== "dazu") return;
+  const t = document.getElementById("artikel").value.trim(); if (!t) return;
+  S.extra.push({ t, ok: false }); zeigen(); document.getElementById("artikel").focus();
+});
+dlg.addEventListener("close", () => dlg.innerHTML = "");
+dlg.addEventListener("click", e => { if (e.target === dlg) blattZu(); }); // Tipp neben das Blatt
+document.addEventListener("change", e => {
+  if (e.target.id === "datei" && e.target.files[0]) { sicherungLaden(e.target.files[0]); e.target.value = ""; }
+  if (e.target.id === "sort") { S.sort = e.target.value; sichern(); liste(); }
+});
 document.addEventListener("keydown", e => {
   if (!ort().k || /INPUT|SELECT/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight") gehe(1); if (e.key === "ArrowLeft") gehe(-1); if (e.key === "Escape") location.hash = ort().r.id;
@@ -514,8 +720,7 @@ document.addEventListener("touchend", e => {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (ort().k) wachbleiben(true); else nachsehen(); });
 document.addEventListener("pointerdown", () => { if (S.timer.length) tonAn(); }); // nach dem Neuladen braucht der Ton wieder eine Berührung
 addEventListener("scroll", () => { const o = document.querySelector(".oben"), t = document.querySelector("h1"); if (o && t) o.classList.toggle("weg", t.getBoundingClientRect().bottom < 48); }, { passive: true });
-addEventListener("hashchange", zeigen);
-addEventListener("popstate", () => { if (location.hash !== letzte) zeigen(); });
+for (const art of ["popstate", "hashchange"]) addEventListener(art, () => { if (location.hash !== letzte) zeigen(); }); // beide feuern beim selben Wechsel, einmal zeichnen reicht
 
 /* Offline: siehe sw.js. Fotos schon beim ersten Besuch mitnehmen */
 if ("serviceWorker" in navigator && self === top && location.protocol.startsWith("http")) {
