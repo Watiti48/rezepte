@@ -76,7 +76,7 @@ select option{color:#000;background:#fff}
 .oben strong{pointer-events:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}.oben.weg strong{opacity:1}
 .zur{display:inline-flex;align-items:center;min-height:44px;color:var(--akz);white-space:nowrap;text-decoration:none}
 .zur svg{width:23px;flex:none}
-.oben .zur{justify-self:start}.oben strong+.zur{justify-self:end}
+.oben .zur{justify-self:start}.rechts{justify-self:end;display:flex;gap:18px}
 #zurueck{margin-left:-8px;padding-right:10px}#zurueck svg{width:26px;margin-right:1px}
 
 /* Rezept */
@@ -112,6 +112,11 @@ b{font-weight:600}.zut b{font-variant-numeric:tabular-nums}
 .hinweis{background:var(--sanft);border-radius:20px;padding:14px 16px;margin:0 0 14px;font-size:15px}
 .tipps{margin-top:30px;display:grid;gap:28px}.tipps li{position:relative;padding:12px 16px}.tipps li+li::before{left:16px}
 .mobil{display:none}
+
+.dich{margin-top:34px}.eigen{background:var(--karte);border-radius:20px;overflow:hidden}
+.kochtage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;min-height:60px;border-bottom:.5px solid var(--linie)}
+textarea{display:block;width:100%;border:0;margin:0;padding:14px 16px;font:inherit;color:inherit;background:none;resize:none;overflow:hidden}textarea::placeholder{color:var(--leise);opacity:1}textarea:focus-visible{outline-offset:-3px;border-radius:0 0 20px 20px}
+.schritt .hinweis{white-space:pre-line}
 
 /* Kochmodus */
 .koch{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
@@ -181,7 +186,7 @@ const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").
 const MAX = 20, SPEICHER = "gut-gedeckt"; // früherer Name der Seite, nicht ändern: daran hängen gespeicherte Haken und Einstellungen
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
-let S = { personen: {}, variante: {}, haken: {}, stimme: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
+let S = { personen: {}, variante: {}, haken: {}, stimme: {}, notiz: {}, gekocht: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
 S.q = "";
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
@@ -205,6 +210,13 @@ const stimme = r => S.stimme[r.id] || 0;
 const abstimmen = (r, wert) => { if (stimme(r) === wert) delete S.stimme[r.id]; else S.stimme[r.id] = wert; }; // einzige Stelle, an der sich eine Stimme ändert: hier ließe sich ein gemeinsamer Zähler anschließen
 const daumen = runter => `<svg class="daumen${runter ? " runter" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v10H4.5a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4.5 11zM7 11l4-8.5a2.7 2.7 0 0 1 2.7 2.7V9h5a2 2 0 0 1 2 2.3l-1.2 8a2 2 0 0 1-2 1.7H7"/></svg>`;
 const wahl = r => `<div class="zahl wahl" role="group" aria-label="Wie findest du das Rezept?">${[["hoch", 1, "Gefällt mir"], ["runter", -1, "Gefällt mir nicht"]].map(([id, w, t]) => `<button id="${id}" data-stimme="${w}" aria-pressed="${stimme(r) === w}" aria-label="${t}" title="${t}">${daumen(w < 0)}</button>`).join("")}</div>`;
+
+/* ---------- Gekocht: Tage je Rezept, höchstens ein Eintrag pro Tag ---------- */
+const heute = () => new Date().toLocaleDateString("sv"); // JJJJ-MM-TT in Ortszeit
+const tageHer = t => Math.round((Date.parse(heute()) - Date.parse(t)) / 864e5);
+const gekocht = r => S.gekocht[r.id] || [];
+const kochtag = (r, an) => { const t = gekocht(r).filter(x => x !== heute()); if (an) t.push(heute()); if (t.length) S.gekocht[r.id] = t; else delete S.gekocht[r.id]; };
+const zuletzt = r => { const n = tageHer(gekocht(r).at(-1)); return n <= 0 ? "heute" : n === 1 ? "gestern" : n < 14 ? `vor ${n} Tagen` : n < 60 ? `vor ${Math.round(n / 7)} Wochen` : `vor ${Math.round(n / 30)} Monaten`; };
 
 /* ---------- Mengen ---------- */
 const komma = n => String(Math.round(n * 100) / 100).replace(".", ",");
@@ -293,6 +305,7 @@ function karte(r) {
 }
 const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
 const HAUS = `<a class="zur" href="#" data-start aria-label="Startseite" title="Startseite"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 10 3l7 6.500V17h-5v-5H8v5H3Z"/></svg></a>`;
+const TEILEN = `<button class="zur" id="weitergeben" aria-label="Rezept teilen" title="Rezept teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.7l4 3.8M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>`;
 const gitter = rs => `<div class="gitter">${rs.map(karte).join("")}</div>`;
 const LEER = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
 const jeArt = rs => { const arten = {}; rs.forEach(r => fassung(r).arten.forEach(a => (arten[a] ??= []).push(r))); return arten; };
@@ -301,7 +314,9 @@ function vorschlag() { // aus dem, was gerade in der Bibliothek zu sehen ist, ni
   let rs = auswahl();
   if (rs.length > 1) rs = rs.filter(r => r.id !== S.zufall);
   if (!rs.length) return;
-  S.zufall = rs[Math.floor(Math.random() * rs.length)].id;
+  const los = rs.map(r => 1 + (gekocht(r).length ? Math.min(30, tageHer(gekocht(r).at(-1))) : 30)); // länger nicht gekocht: größere Chance
+  let z = Math.random() * los.reduce((a, b) => a + b);
+  S.zufall = (rs.find((_, i) => (z -= los[i]) < 0) || rs[0]).id;
   location.hash = S.zufall;
 }
 function liste() {
@@ -341,16 +356,19 @@ function rezept(r) {
   const b = n === 1 ? 88 : n <= 4 ? 47 : n <= 9 ? 31 : n <= 12 ? 23 : 18;
   const gruppen = []; v.zutaten.forEach(z => { let g = gruppen.find(x => x[0] === (z.gruppe || "")); if (!g) gruppen.push(g = [z.gruppe || "", []]); g[1].push(z); });
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
-  app.innerHTML = leiste(v.titel, S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : "") + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
+  app.innerHTML = leiste(v.titel, `<div class="rechts">${S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : S.von !== "#" ? HAUS : ""}${TEILEN}</div>`) + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
   <div class="steuer">${zahl(r)}${wahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
   <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
-  <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter"><button class="kn zwei" id="teilen" ${offen(r).length ? "" : "disabled"}>Einkaufsliste ${navigator.share ? "teilen" : "kopieren"}</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div></section>
+  <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter"><button class="kn zwei" id="teilen" ${offen(r).length ? "" : "disabled"}>Einkaufsliste ${navigator.share ? "teilen" : "kopieren"}</button>${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div>${fuerDich(r)}</section>
   <section><h2>Zubereitung</h2>${hinweis(r) ? `<p class="hinweis">${esc(hinweis(r))}</p>` : ""}<ol class="steps">${v.schritte.map(s => `<li><div><h3>${esc(s.titel)}</h3><p>${text(v, s, f)}</p>${s.timer ? `<p class="mengen">${dauer(s.timer)}</p>` : ""}</div></li>`).join("")}</ol>
   <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></section></main>
   <div class="mobil"><a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>`;
 }
+
+const fuerDich = r => `<h2 class="dich">Für dich</h2><div class="eigen"><div class="kochtage"><span>${gekocht(r).length ? `${gekocht(r).length}-mal gekocht<small>Zuletzt ${zuletzt(r)}</small>` : "Noch nicht gekocht"}</span><button class="zur" id="gekocht">${gekocht(r).at(-1) === heute() ? "Rückgängig" : "Heute gekocht"}</button></div><textarea id="notiz" rows="2" maxlength="2000" placeholder="Notiz, etwa: nächstes Mal schärfer" aria-label="Notiz zum Rezept">${esc(S.notiz[r.id] || "")}</textarea></div>`;
+const wachsen = () => { const t = document.getElementById("notiz"); if (t) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; } };
 
 /* ---------- Kochmodus ---------- */
 function kochen(r) {
@@ -359,14 +377,14 @@ function kochen(r) {
   const zs = nutzt(v, s), lauf = S.timer.findIndex(t => t.k === r.id + ":" + s.titel);
   app.innerHTML = `<div class="koch"><header><a class="kn zwei" href="#${r.id}">Beenden</a><strong>${esc(v.titel)}</strong>${zahl(r)}</header>
   <div class="balken">${v.schritte.map((x, j) => `<button id="s-${j}" data-schritt="${j}" class="${j <= i ? "da" : ""}" aria-label="Schritt ${j + 1}: ${esc(x.titel)}" ${j === i ? 'aria-current="step"' : ""}></button>`).join("")}</div>
-  <main><div class="schritt ${zs.length ? "" : "solo"}"><div><p class="nr">Schritt ${i + 1} von ${n}</p><h2>${esc(s.titel)}</h2><p class="txt">${text(v, s, f)}</p>${s.timer ? `<div id="gross" data-k="${esc(r.id + ":" + s.titel)}">${lauf < 0 ? `<button class="kn" id="timer">Timer starten: ${dauer(s.timer)}</button>` : ""}</div>${iphone ? `<details class="iph"><summary>Lieber die iPhone-Uhr nehmen</summary><a class="kn zwei" href="shortcuts://run-shortcut?name=Kochtimer&input=text&text=${s.timer}">In der iPhone-Uhr starten</a><p>Klingelt auch bei gesperrtem Handy. Einmalig einrichten: In der App „Kurzbefehle“ einen neuen Kurzbefehl mit dem Namen „Kochtimer“ anlegen, die Aktion „Timer starten“ hinzufügen, als Dauer die „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“.</p></details>` : ""}` : ""}${hinweis(r) && r.mehr.bei.some(w => s.titel.includes(w)) ? `<p class="mengen">${esc(hinweis(r))}</p>` : ""}</div>
+  <main><div class="schritt ${zs.length ? "" : "solo"}"><div><p class="nr">Schritt ${i + 1} von ${n}</p><h2>${esc(s.titel)}</h2>${!i && S.notiz[r.id] ? `<p class="hinweis"><b>Deine Notiz:</b> ${esc(S.notiz[r.id])}</p>` : ""}<p class="txt">${text(v, s, f)}</p>${s.timer ? `<div id="gross" data-k="${esc(r.id + ":" + s.titel)}">${lauf < 0 ? `<button class="kn" id="timer">Timer starten: ${dauer(s.timer)}</button>` : ""}</div>${iphone ? `<details class="iph"><summary>Lieber die iPhone-Uhr nehmen</summary><a class="kn zwei" href="shortcuts://run-shortcut?name=Kochtimer&input=text&text=${s.timer}">In der iPhone-Uhr starten</a><p>Klingelt auch bei gesperrtem Handy. Einmalig einrichten: In der App „Kurzbefehle“ einen neuen Kurzbefehl mit dem Namen „Kochtimer“ anlegen, die Aktion „Timer starten“ hinzufügen, als Dauer die „Kurzbefehleingabe“ wählen und als Einheit „Sekunden“.</p></details>` : ""}` : ""}${hinweis(r) && r.mehr.bei.some(w => s.titel.includes(w)) ? `<p class="mengen">${esc(hinweis(r))}</p>` : ""}</div>
   ${zs.length ? `<div class="brauch"><h3>Dafür brauchst du</h3><ul>${zs.map(z => { const a = zeile(z, f); return `<li><b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></li>`; }).join("")}</ul></div>` : ""}</div></main>
   <footer><button class="kn zwei" id="vor" ${i ? "" : "disabled"}>Zurück</button><button class="kn" id="weiter">${i === n - 1 ? "Fertig, guten Appetit" : "Weiter"}</button></footer></div>`;
 }
 function gehe(d) {
   const { r } = ort(), n = fassung(r).schritte.length, j = (S.schritt[r.id] || 0) + d;
   if (j < 0) return;
-  if (j >= n) { S.schritt[r.id] = 0; sichern(); location.hash = r.id; return; }
+  if (j >= n) { S.schritt[r.id] = 0; kochtag(r, true); sichern(); location.hash = r.id; return; }
   S.schritt[r.id] = j; zeigen();
 }
 let wach = null;
@@ -404,7 +422,7 @@ function ticken() {
 setInterval(ticken, 250);
 
 /* ---------- Zurück aus dem Hintergrund: gibt es eine neuere Fassung? Nie im Kochmodus, bei laufendem Timer oder beim Tippen ---------- */
-const stoert = () => ort().k || S.timer.length > 0 || document.activeElement?.id === "suche" || document.visibilityState !== "visible";
+const stoert = () => ort().k || S.timer.length > 0 || /^(suche|notiz)$/.test(document.activeElement?.id) || document.visibilityState !== "visible";
 let schaut = false;
 async function nachsehen() {
   if (schaut || self !== top || !location.protocol.startsWith("http") || stoert()) return;
@@ -428,6 +446,8 @@ function ort() {
 let letzte = null, kochte = false;
 const stelle = {};
 function zeigen() {
+  const mit = R.find(x => x.variante && location.hash === `#${x.id}-variante`); // geteilter Link auf die vegetarische oder vegane Fassung
+  if (mit) { S.variante[mit.id] = true; history.replaceState(null, "", "#" + mit.id); }
   const { r, k, art } = ort(), hier = location.hash, fokus = document.activeElement?.id;
   if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else bibliothek();
   wachbleiben(k);
@@ -436,7 +456,12 @@ function zeigen() {
   document.documentElement.style.overflow = k ? "hidden" : "";
   uhren.style.bottom = k || (r && innerWidth <= 800) ? "92px" : "18px";
   if (hier !== letzte) { scrollTo(0, 0); letzte = hier; } else if (fokus) document.getElementById(fokus)?.focus({ preventScroll: true });
-  sichern(); ticken();
+  wachsen(); sichern(); ticken();
+}
+function teile(b, was) { // Teilen-Menü des Geräts, sonst in die Zwischenablage
+  const alt = b.innerHTML, sagen = t => { b.textContent = t; setTimeout(() => b.innerHTML = alt, 2000); };
+  const kopieren = () => (navigator.clipboard ? navigator.clipboard.writeText(was.text || was.url) : Promise.reject()).then(() => sagen("Kopiert"), () => sagen("Kopieren nicht erlaubt"));
+  if (navigator.share) navigator.share(was).catch(e => e.name === "AbortError" || kopieren()); else kopieren();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button,a"); if (!b) return;
@@ -460,11 +485,9 @@ document.addEventListener("click", e => {
   if (b.id === "variante") { S.variante[r.id] = !inVariante(r); S.schritt[r.id] = 0; return zeigen(); }
   if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
   if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
-  if (b.id === "teilen") {
-    const text = einkauf(r), alt = b.textContent, sagen = t => { b.textContent = t; setTimeout(() => b.textContent = alt, 2000); };
-    const kopieren = () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => sagen("Kopiert"), () => sagen("Kopieren nicht erlaubt"));
-    return void (navigator.share ? navigator.share({ text }).catch(e => e.name === "AbortError" || kopieren()) : kopieren());
-  }
+  if (b.id === "gekocht") { kochtag(r, gekocht(r).at(-1) !== heute()); return zeigen(); }
+  if (b.id === "teilen") return teile(b, { text: einkauf(r) });
+  if (b.id === "weitergeben") return teile(b, { title: fassung(r).titel, url: location.href.split("#")[0] + `#${r.id}${inVariante(r) ? "-variante" : ""}` });
   if (d.schritt) { S.schritt[r.id] = +d.schritt; return zeigen(); }
   if (b.id === "vor") return gehe(-1);
   if (b.id === "weiter") return gehe(1);
@@ -474,7 +497,9 @@ document.addEventListener("click", e => {
     S.timer.push({ k: r.id + ":" + s.titel, name: s.titel, ende: Date.now() + s.timer * 1000 }); return zeigen();
   }
 });
-document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); } });
+document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); }
+  if (e.target.id === "notiz") { const { r } = ort(), t = e.target.value; if (t.trim()) S.notiz[r.id] = t; else delete S.notiz[r.id]; wachsen(); sichern(); }
+});
 document.addEventListener("change", e => { if (e.target.id === "sort") { S.sort = e.target.value; sichern(); liste(); } });
 document.addEventListener("keydown", e => {
   if (!ort().k || /INPUT|SELECT/.test(e.target.tagName)) return;

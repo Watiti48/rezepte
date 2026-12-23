@@ -6,7 +6,7 @@ const FORMEN = ["reis","sauce","stuecke","ringe","punkte","crepes","scheiben","f
 const fehler = [], ids = new Set();
 for (const r of window.REZEPTE) {
   const f = t => fehler.push(`${r.id}: ${t}`);
-  if (!/^[a-z0-9-]+$/.test(r.id) || r.id.endsWith("-kochen")) f("id nur aus a-z, 0-9 und -, nicht auf -kochen endend");
+  if (!/^[a-z0-9-]+$/.test(r.id) || /-(kochen|variante)$/.test(r.id)) f("id nur aus a-z, 0-9 und -, nicht auf -kochen oder -variante endend");
   if (ids.has(r.id)) f("id doppelt"); ids.add(r.id);
   for (const k of ["titel","arten","neu","personen","minuten","zeiten","tuch","bild","zutaten","schritte"]) if (!r[k]) f(`${k} fehlt`);
   if (!["fleisch","fisch","vegetarisch","vegan"].includes(r.kost)) f("kost ungültig");
