@@ -20,6 +20,8 @@ Statische Seite ohne Build: `index.html` (Aussehen und Logik) + `rezepte.js` (al
 - `tuch`: kräftige Farbe, tönt die Fläche hinter dem Teller, möglichst je Rezept anders
 - `zutaten`: `{ id, menge, einheit, name, plural, notiz, optional, gruppe, oder }`. `id` nur a-z. Einheiten g, ml, TL, EL, Prise, Päckchen …, bei Stückzahl weglassen und `plural` setzen. `oder: { menge, einheit, name }` für Alternativen.
 - `schritte`: `{ titel, text, timer }`. Zutaten im Text als `{id}` schreiben: Die Seite setzt dort Menge und Name passend zur Personenzahl ein und listet sie im Kochmodus. Mengen nie fest in den Text schreiben. `timer` in Sekunden bei jedem Schritt mit Zeitangabe.
+- `dauer: { fest, jePerson }`: Minuten vom Anfangen bis zum Essen, also `fest + jePerson * Personen`, inklusive Vorbereitung und Ruhezeiten, Paralleles nicht doppelt. Daraus rechnet „Essen um …“ die Startzeit. Pflicht, bei abweichender Zeit auch in der `variante`.
+- `ersatz` an einer Zutat: `[{ menge, einheit, name, notiz }]`, Mengen für dieselben `personen` wie das Rezept. Erscheint über das Tausch-Symbol neben der Zutat („Hab ich nicht“). Für alles angeben, was sich sinnvoll ersetzen lässt, auch in der `variante` (dort nur passend vegetarisch oder vegan).
 - `naehrwerte: { kcal, eiweiss, kohlenhydrate, fett }`: Schätzung je Portion (ganze Zahlen, g). Pflicht, auch in der `variante`. Aus den Zutaten geteilt durch `personen` rechnen, bei Markenprodukten die Packungswerte nachschlagen.
 - `mehr: { ab, bei: [Schritt-Titel], text }`: Hinweis ab so vielen Personen, z. B. portionsweise braten
 - `listen`: `[{ titel: "Tipps", punkte: [...] }]`

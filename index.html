@@ -85,14 +85,17 @@ select option{color:#000;background:#fff}
 .karte dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 0}
 .karte dt{font-size:13px;color:var(--leise)}.karte dd{margin:0;font-weight:600}
 .steuer{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
+.essen{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;margin-top:18px;padding-top:14px;border-top:.5px solid var(--linie)}.essen span{grid-column:1/-1;color:var(--leise);font-size:15px}
+input[type=time]{-webkit-appearance:none;appearance:none;width:auto;min-width:86px;height:38px;border:0;border-radius:10px;margin:0;padding:0 10px;background:var(--fuell);color:var(--akz);font-weight:600;font-variant-numeric:tabular-nums}
 .tisch{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;width:100%;max-width:500px;aspect-ratio:1.12;margin:auto}
 .tisch>svg.teller{width:var(--b)}
 .inhalt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 40px;padding-block:34px 120px;align-items:start}
 .inhalt h2{font-size:22px;margin-bottom:10px}
 .zut h3{font-size:15px;font-weight:400;letter-spacing:0;margin:18px 16px 6px;color:var(--leise)}
 .zut ul,.steps,.tipps ul,.brauch ul{list-style:none;margin:0;padding:0;background:var(--karte);border-radius:20px;overflow:hidden}
-.zut li button{display:grid;grid-template-columns:24px 84px minmax(0,1fr);gap:12px;align-items:start;width:100%;min-height:46px;padding:11px 16px;text-align:start;position:relative}
-.zut li+li button::before,.steps li+li::after,.tipps li+li::before,.brauch li+li::before{content:"";position:absolute;top:0;right:0;left:52px;height:.5px;background:var(--linie)}
+.zut li{position:relative;display:flex}.zut li [role=checkbox]{flex:1;display:grid;grid-template-columns:24px 84px minmax(0,1fr);gap:12px;align-items:start;min-height:46px;padding:11px 0 11px 16px;text-align:start}.zut li [role=checkbox]:last-child{padding-right:16px}
+.tausch{flex:none;width:48px;min-height:46px;display:grid;place-items:center;color:var(--leise)}.tausch svg{width:20px}
+.zut li+li::before,.steps li+li::after,.tipps li+li::before,.brauch li+li::before{content:"";position:absolute;top:0;right:0;left:52px;height:.5px;background:var(--linie)}
 .hak{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--aus2);display:grid;place-items:center}
 .hak svg{width:13px;opacity:0}
 [aria-checked=true] .hak{background:var(--akz);border-color:var(--akz)}[aria-checked=true] .hak svg{opacity:1}
@@ -100,6 +103,7 @@ select option{color:#000;background:#fff}
 b{font-weight:600}.zut b{font-variant-numeric:tabular-nums}
 .zut li span,.brauch span{overflow-wrap:break-word;hyphens:auto}
 .zut small,.brauch small{display:block;color:var(--leise);font-size:15px;line-height:1.35}
+.ersatz{margin-top:14px}.ersatz li{position:relative;display:flex;gap:14px;padding:12px 16px;line-height:1.35}.ersatz li+li::before{content:"";position:absolute;top:0;right:0;left:16px;height:.5px;background:var(--linie)}.ersatz b{flex:0 0 78px}.ersatz b:empty{display:none}.ersatz small{display:block;color:var(--leise);font-size:15px;margin-top:2px}
 .tun{margin:12px 16px 0;color:var(--leise);font-size:15px}.unterseite .tun{margin-inline:0}
 .unter{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.unter .kn{min-height:44px}
 .steps{counter-reset:s}
@@ -138,6 +142,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:14px 16px;font:inher
 .reihen small{display:block;color:var(--leise);font-size:15px;margin-top:2px}
 .mini{flex:none;width:54px;height:48px;border-radius:12px;padding:5px;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--t) var(--ton),var(--mix))}.mini img{width:54px;height:48px;object-fit:cover}
 .klein button{width:44px}.klein output{min-width:24px}
+.verweise a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px 0 16px;text-decoration:none}.verweise svg{width:18px;color:var(--leise)}.verweise li+li{border-top:.5px solid var(--linie)}
+.jahr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.jahr .block{padding:16px}.jahr small{display:block;font-size:15px;color:var(--leise);line-height:1.3}.jahr strong{display:block;font-size:clamp(20px,6vw,28px);line-height:1.15;letter-spacing:-.018em;margin-bottom:4px;overflow-wrap:break-word;hyphens:auto}
+.liebling{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:center;padding:20px;border-radius:26px;text-decoration:none;background:color-mix(in srgb,var(--t) var(--ton),var(--mix))}.liebling strong{margin:4px 0}.liebling small{color:inherit}.liebling img{width:100%;border-radius:16px}
 .rand{display:flex;align-items:center;gap:4px}
 .fort{width:44px;height:44px;display:grid;place-items:center;color:var(--leise)}.fort svg{width:18px}
 .tag h2 small{white-space:nowrap;font-size:15px;font-weight:400;letter-spacing:0;color:var(--leise);margin-left:8px}
@@ -190,6 +197,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;min-
 .iph{margin-top:14px;max-width:560px}.iph summary{min-height:44px;color:var(--akz);cursor:pointer}.iph .kn{margin:0 0 10px;min-height:44px}.iph p{margin:0;font-size:15px;color:var(--leise)}
 @keyframes puls{to{transform:scale(1.03)}}
 
+@media(max-width:360px){.zut li [role=checkbox]{grid-template-columns:24px 66px minmax(0,1fr);gap:10px}.tausch{width:42px}}
 @media(max-width:800px){
 .werte{grid-template-columns:repeat(2,minmax(0,1fr))}
 .held .w{grid-template-columns:minmax(0,1fr);padding-block:10px 20px;gap:14px;min-height:0}
@@ -221,7 +229,7 @@ const norm = s => schlicht(s) + " " + schlicht(s.toLowerCase().normalize("NFC").
 const MAX = 20, SPEICHER = "gut-gedeckt"; // früherer Name der Seite, nicht ändern: daran hängen gespeicherte Haken und Einstellungen
 
 /* ---------- Zustand: bleibt auf diesem Gerät ---------- */
-let S = { personen: {}, variante: {}, haken: {}, stimme: {}, notiz: {}, gekocht: {}, plan: [], korb: [], extra: [], gekauft: {}, da: {}, zeit: 0, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
+let S = { personen: {}, variante: {}, haken: {}, stimme: {}, notiz: {}, gekocht: {}, plan: [], korb: [], extra: [], gekauft: {}, da: {}, zeit: 0, essen: {}, schritt: {}, timer: [], sort: "art", nurVeg: false, q: "", stil: "", von: "#", zufall: "" };
 try { Object.assign(S, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch {}
 S.q = "";
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch {} };
@@ -340,7 +348,7 @@ function karte(r) {
   const auch = r.variante && !inVariante(r) ? `auch ${r.variante.kost}` : "";
   return `<a class="rez" style="--t:${esc(r.tuch)}" href="#${r.id}">${bild(v, r.id)}<h3>${esc(v.titel)}${stimme(r) ? ` <span class="meine" role="img" aria-label="${stimme(r) > 0 ? "gefällt dir" : "gefällt dir nicht"}">${daumen(stimme(r) < 0)}</span>` : ""}</h3><p>${esc([v.zeiten[0].join(" "), kost, auch].filter(Boolean).join(" · "))}</p>${t ? `<p class="treffer">Mit ${esc(t)}</p>` : ""}</a>`;
 }
-const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
+const leiste = (titel, rechts) => `<nav class="oben"><div class="w"><a class="zur" id="zurueck" href="${ort().art ? "#" : ort().jahr ? "#mehr" : esc(S.von)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>Zurück</a><strong aria-hidden="true">${esc(titel)}</strong>${rechts}</div></nav>`;
 const TEILEN = `<button class="zur" id="weitergeben" aria-label="Rezept teilen" title="Rezept teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.7l4 3.8M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>`;
 const gitter = rs => `<div class="gitter">${rs.map(karte).join("")}</div>`;
 const LEER = `<div class="leer"><h2>Nichts gefunden</h2><p>Zu dieser Auswahl gibt es noch kein Rezept.</p><button class="kn" id="alles">Alle Rezepte zeigen</button></div>`;
@@ -411,7 +419,7 @@ const REITER = [
   ["einkauf", "Einkauf", `<path d="M2.5 4H5l2.5 11.500h10.500L20.5 8H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>`],
   ["mehr", "Mehr", `<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/>`]];
 function reiter() {
-  const { k, seite } = ort(), an = seite || (REITER.some(([id]) => id && S.von === "#" + id) ? S.von.slice(1) : ""), n = nochKaufen(), nav = document.getElementById("reiter");
+  const { k, seite } = ort(), an = seite || (S.von.startsWith("#rueckblick-") && "mehr") || (REITER.some(([id]) => id && S.von === "#" + id) ? S.von.slice(1) : ""), n = nochKaufen(), nav = document.getElementById("reiter");
   nav.hidden = k;
   nav.innerHTML = REITER.map(([id, name, d]) => `<a href="#${id}" ${id ? "" : "data-start"} ${id === an ? 'aria-current="page"' : ""}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${id === "einkauf" && n ? `<i>${n}<span class="sr"> offen</span></i>` : ""}</span>${name}</a>`).join("");
 }
@@ -462,11 +470,35 @@ function einkaufen() {
 }
 function mehrSeite() {
   const anzahl = [[Object.keys(S.notiz).length, "Notiz", "Notizen"], [Object.keys(S.stimme).length, "Daumen", "Daumen"], [Object.keys(S.gekocht).length, "gekochtes Rezept", "gekochte Rezepte"]].filter(x => x[0]).map(([n, e, m]) => `${n} ${n === 1 ? e : m}`).join(", ");
-  seite("mehr", "Mehr", `<h2>Aussehen</h2><div class="block polster"><div class="segment" role="group" aria-label="Aussehen">${[["", "Automatisch"], ["hell", "Hell"], ["dunkel", "Dunkel"]].map(([w, t]) => `<button id="stil-${w}" data-stilwahl="${w}" aria-pressed="${S.stil === w}">${t}</button>`).join("")}</div></div>
+  const jahre = kochjahre();
+  seite("mehr", "Mehr", `${jahre.length ? `<h2>Rückblick</h2><ul class="block verweise">${jahre.map(j => `<li><a href="#rueckblick-${j}">Dein Kochjahr ${j}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>`).join("")}</ul>` : ""}<h2>Aussehen</h2><div class="block polster"><div class="segment" role="group" aria-label="Aussehen">${[["", "Automatisch"], ["hell", "Hell"], ["dunkel", "Dunkel"]].map(([w, t]) => `<button id="stil-${w}" data-stilwahl="${w}" aria-pressed="${S.stil === w}">${t}</button>`).join("")}</div></div>
   <p class="tun">Automatisch richtet sich nach deinem Gerät.</p>
   <h2>Sicherung</h2><div class="block polster"><button class="kn" id="sichern">Sicherung speichern</button><button class="kn zwei" id="laden">Sicherung laden</button><input type="file" id="datei" accept=".json,application/json" hidden></div>
   <p class="tun" id="meldung" role="status">${anzahl ? `Auf diesem Gerät: ${anzahl}. ` : ""}Notizen, Daumen, Wochenplan, Einkaufsliste und Haken liegen nur auf diesem Gerät. Speichere sie als Datei, etwa in iCloud Drive, und lade sie auf einem anderen Gerät wieder.</p>`);
 }
+
+/* ---------- Jahresrückblick: aus dem „Gekocht“-Zähler, erst ab genug Einträgen ---------- */
+const AB = 8;
+function kochjahr(jahr) {
+  const je = R.map(r => ({ r, tage: gekocht(r).filter(t => t.startsWith(jahr + "-")) })).filter(x => x.tage.length).sort((a, b) => b.tage.length - a.tage.length || abc(a.r, b.r));
+  const zaehle = l => Object.entries(l.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"))[0];
+  const alle = je.flatMap(x => x.tage);
+  return { je, mal: alle.length, tage: new Set(alle).size, art: zaehle(je.flatMap(x => x.tage.flatMap(() => x.r.arten))), monat: zaehle(alle.map(t => t.slice(0, 7))) };
+}
+const kochjahre = () => [...new Set(Object.values(S.gekocht).flat().map(t => t.slice(0, 4)))].sort().reverse().filter(j => kochjahr(j).mal >= AB);
+const mal = n => n === 1 ? "einmal" : `${n}\u2011mal`; // Bindestrich ohne Umbruch
+function rueckblick(jahr) {
+  S.von = location.hash; S.zufall = ""; S.q = ""; document.title = `Dein Kochjahr ${jahr}`;
+  const j = kochjahr(jahr);
+  if (j.mal < AB) { app.innerHTML = leiste("", "") + `<main class="w unterseite reiterseite"><h1>${document.title}</h1><p class="tun">Dafür ist noch zu wenig gekocht. Ab ${AB} Einträgen gibt es einen Rückblick.</p></main>`; return; }
+  const [{ r, tage }] = j.je, monat = new Date(j.monat[0] + "-15").toLocaleDateString("de", { month: "long" });
+  app.innerHTML = leiste(document.title, "") + `<main class="w unterseite reiterseite"><h1>${document.title}</h1>
+  <div class="jahr"><a class="liebling" href="#${r.id}" style="--t:${esc(r.tuch)}">${mini(r, r.id)}<span><small>Dein Lieblingsgericht</small><strong>${esc(r.titel)}</strong><small>${mal(tage.length)} gekocht</small></span></a>
+  ${[[j.tage, j.tage === 1 ? "Kochtag" : "Kochtage"], [j.je.length, j.je.length === 1 ? "Gericht" : "verschiedene Gerichte"], [j.art[0], `am häufigsten, ${mal(j.art[1])}`], [monat, `dein stärkster Monat, ${mal(j.monat[1])}`]].map(([w, t]) => `<div class="block"><strong>${esc(w)}</strong><small>${esc(t)}</small></div>`).join("")}</div>
+  ${j.je.length > 1 ? `<h2>Am meisten gekocht</h2><ol class="block reihen">${j.je.slice(0, 5).map(x => `<li><a href="#${x.r.id}"><span class="mini" style="--t:${esc(x.r.tuch)}">${mini(x.r, x.r.id)}</span><span>${esc(x.r.titel)}<small>${mal(x.tage.length)}</small></span></a></li>`).join("")}</ol>` : ""}
+  <button class="kn breit" id="jahrteilen">Rückblick ${navigator.share ? "teilen" : "kopieren"}</button></main>`;
+}
+const jahrtext = jahr => { const j = kochjahr(jahr), { r, tage } = j.je[0]; return `Mein Kochjahr ${jahr}\n- ${j.tage} ${j.tage === 1 ? "Kochtag" : "Kochtage"}, ${j.je.length} ${j.je.length === 1 ? "Gericht" : "verschiedene Gerichte"}\n- Lieblingsgericht: ${r.titel} (${mal(tage.length)})\n- Am häufigsten: ${j.art[0]}`; };
 
 /* ---------- Sicherung: eine Datei mit allem, was nur auf diesem Gerät liegt ---------- */
 const TEILE = ["personen", "variante", "haken", "stimme", "notiz", "gekocht", "plan", "korb", "extra", "gekauft", "sort", "stil"];
@@ -503,8 +535,23 @@ async function sicherungLaden(datei) {
 
 /* ---------- Blatt, das von unten kommt ---------- */
 const dlg = document.getElementById("blatt"), blattZu = () => { if (dlg.open) dlg.close(); };
-function blatt(titel, inhalt) { dlg.innerHTML = `<header><h2>${esc(titel)}</h2><button class="zur" id="blattzu">Abbrechen</button></header>${inhalt}`; dlg.showModal(); dlg.scrollTop = 0; }
+function blatt(titel, inhalt, zu = "Abbrechen") { dlg.innerHTML = `<header><h2>${esc(titel)}</h2><button class="zur" id="blattzu">${zu}</button></header>${inhalt}`; dlg.showModal(); dlg.scrollTop = 0; }
 const gerichtWaehlen = d => blatt("Gericht wählen", `<ul class="block reihen">${[...R].sort(abc).flatMap(r => [false, true].filter(v => (!v || r.variante) && (!S.nurVeg || fleischlos(alsFassung(r, v).kost))).map(v => `<li><button data-einplanen="${d},${r.id},${v ? 1 : 0}"><span class="mini" style="--t:${esc(r.tuch)}">${mini(alsFassung(r, v), r.id)}</span><span>${esc(alsFassung(r, v).titel)}<small>${esc(alsFassung(r, v).zeiten[0].join(" "))}</small></span></button></li>`)).join("")}</ul>`);
+
+/* ---------- Essen um …: rückwärts gerechnet aus der Dauer für diese Personenzahl ---------- */
+const uhrzeit = d => d.toLocaleTimeString("de", { hour: "2-digit", minute: "2-digit" });
+const brauchtMs = r => { const { fest, jePerson } = fassung(r).dauer; return (fest + jePerson * personen(r)) * 6e4; };
+const umUhr = (t, tag = 0) => { const d = new Date(), [s, m] = t.split(":"); d.setDate(d.getDate() + tag); d.setHours(s, m, 0, 0); return d; };
+function essenszeit(r) { // eigene Wahl gilt für heute, sonst 19 Uhr oder die nächste schaffbare Viertelstunde
+  if (S.essen[r.id]?.tag === heute()) return S.essen[r.id].um;
+  const frueh = new Date(Math.ceil((Date.now() + brauchtMs(r)) / 9e5) * 9e5);
+  return frueh <= umUhr("19:00") || frueh.toLocaleDateString("sv") !== heute() ? "19:00" : uhrzeit(frueh);
+}
+function anfangen(r) {
+  const um = essenszeit(r), morgen = umUhr(um) <= new Date(), los = new Date(umUhr(um, morgen ? 1 : 0) - brauchtMs(r));
+  if (los < Date.now() - 6e4) return `Zu knapp. Fang jetzt an, dann ist es gegen ${uhrzeit(new Date(Date.now() + brauchtMs(r)))} Uhr fertig.`;
+  return los - Date.now() < 6e4 ? "Fang jetzt an." : `Fang ${morgen && los.toLocaleDateString("sv") !== heute() ? "morgen " : ""}um ${uhrzeit(los)} Uhr an.`;
+}
 
 /* ---------- Rezeptseite ---------- */
 const nutzt = (v, s) => [...new Set([...s.text.matchAll(/\{([a-z]+)\}/g)].map(m => m[1]))].map(id => v.zutaten.find(z => z.id === id)).filter(Boolean);
@@ -518,15 +565,21 @@ function rezept(r) {
   const fakten = [...v.zeiten, ...(v.ergibt ? [["Ergibt", `ca. ${Math.round(v.ergibt[0] * f)} ${v.ergibt[1]}`]] : [])];
   app.innerHTML = leiste(v.titel, `<div class="rechts">${S.zufall === r.id && R.length > 1 ? `<button class="zur" id="zufall">Anderer Vorschlag</button>` : ""}${TEILEN}</div>`) + `<div class="held" style="--t:${esc(r.tuch)}"><div class="w"><div class="kopfteil">
   <div class="karte"><h1>${esc(v.titel)}</h1><dl>${fakten.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
-  <div class="steuer">${zahl(r)}${wahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div></div></div>
+  <div class="steuer">${zahl(r)}${wahl(r)}${r.variante ? schalter("variante", inVariante(r), r.variante.schalter) : ""}<a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>
+  <div class="essen"><label for="essen">Essen um</label><input type="time" id="essen" value="${essenszeit(r)}" required><span id="los" role="status">${anfangen(r)}</span></div></div></div>
   ${v.foto ? `<div class="tisch"><img src="${esc(v.foto)}" alt="${esc(v.titel)}">` : `<div class="tisch" style="--b:${b}%" role="img" aria-label="Tisch, gedeckt für ${n}">${Array.from({ length: n }, (_, i) => teller(v.bild, r.id + (i || ""))).join("")}`}</div></div></div>
-  <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button></li>`; }).join("")}</ul>`).join("")}
+  <main class="w inhalt"><section class="zut"><h2>Zutaten</h2>${gruppen.map(([g, zs]) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${zs.map(z => { const a = zeile(z, f); return `<li><button role="checkbox" id="z-${z.id}" data-haken="${z.id}" aria-checked="${!!haken[z.id]}">${HAK}<b>${esc(a.m)}</b><span>${esc(a.name)}${a.notiz ? `<small>${esc(a.notiz)}</small>` : ""}</span></button>${z.ersatz ? `<button class="tausch" id="e-${z.id}" data-ersatz="${z.id}" aria-label="Ersatz für ${esc(a.name)}" title="Hab ich nicht">${TAUSCH}</button>` : ""}</li>`; }).join("")}</ul>`).join("")}
   <p class="tun">${offen(r).length ? "Hak ab, was du schon hast. Der Rest kommt auf die Einkaufsliste." : "Du hast alles da."}</p><div class="unter">${gleich ? `<a class="kn zwei" href="#einkauf">Einkaufsliste ansehen</a>` : `<button class="kn zwei" id="aufliste" ${offen(r).length ? "" : "disabled"}>${imKorb(r) ? "Einkaufsliste aktualisieren" : "Auf die Einkaufsliste"}</button>`}${Object.values(haken).some(Boolean) ? `<button class="kn zwei" id="hakenweg">Haken entfernen</button>` : ""}</div>${fuerDich(r)}</section>
   <section><h2>Zubereitung</h2>${hinweis(r) ? `<p class="hinweis">${esc(hinweis(r))}</p>` : ""}<ol class="steps">${v.schritte.map(s => `<li><div><h3>${esc(s.titel)}</h3><p>${text(v, s, f)}</p>${s.timer ? `<p class="mengen">${dauer(s.timer)}</p>` : ""}</div></li>`).join("")}</ol>
   <div class="tipps">${(v.listen || []).map(l => `<div><h2>${esc(l.titel)}</h2><ul>${l.punkte.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}${v.naehrwerte ? `<div><h2>Nährwerte pro Portion</h2><dl class="block werte">${[["Kalorien", "kcal", " kcal"], ["Eiweiß", "eiweiss", " g"], ["Kohlenhydrate", "kohlenhydrate", " g"], ["Fett", "fett", " g"]].map(([t, k, e]) => `<div><dt>${t}</dt><dd>${v.naehrwerte[k]}${e}</dd></div>`).join("")}</dl><p class="tun">Geschätzt. Marke und genaue Menge verschieben die Werte.</p></div>` : ""}</div></section></main>
   <div class="mobil"><a class="kn" href="#${r.id}-kochen">Kochen starten</a></div>`;
 }
 
+const TAUSCH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></svg>`;
+function ersatz(r, id) {
+  const z = fassung(r).zutaten.find(x => x.id === id), a = menge(z, faktor(r));
+  blatt("Hab ich nicht", `<p>Statt ${esc(`${a.m} ${a.name}`)}${z.optional ? " (kannst du auch weglassen)" : ""}:</p><ul class="block ersatz">${z.ersatz.map(e => { const b = zeile(e, faktor(r)); return `<li><b>${esc(b.m)}</b><span>${esc(b.name)}${b.notiz ? `<small>${esc(b.notiz)}</small>` : ""}</span></li>`; }).join("")}</ul>`, "Fertig");
+}
 const fuerDich = r => `<h2 class="dich">Für dich</h2><div class="eigen"><div class="kochtage"><span>${gekocht(r).length ? `${gekocht(r).length}-mal gekocht<small>Zuletzt ${zuletzt(r)}</small>` : "Noch nicht gekocht"}</span><button class="zur" id="gekocht">${gekocht(r).at(-1) === heute() ? "Rückgängig" : "Heute gekocht"}</button></div><textarea id="notiz" rows="2" maxlength="2000" placeholder="Notiz, etwa: nächstes Mal schärfer" aria-label="Notiz zum Rezept">${esc(S.notiz[r.id] || "")}</textarea></div>`;
 const wachsen = () => { const t = document.getElementById("notiz"); if (t) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; } };
 
@@ -590,13 +643,15 @@ function ticken() {
     document.documentElement.style.setProperty("--dock", uhren.offsetHeight ? uhren.offsetHeight + 12 + "px" : "0px");
     gezeichnet = JSON.stringify([hier, S.timer.map(t => [t.k, !rest(t), t.pause != null])]) + !!gross?.firstChild;
   }
+  const los = document.getElementById("los"), dran = los && ort().r;
+  if (dran && los.textContent !== anfangen(dran)) los.textContent = anfangen(dran);
   document.querySelectorAll("b[data-i]").forEach(b => { const t = S.timer[b.dataset.i]; if (t) b.textContent = uhr(rest(t)); });
   if (S.timer.some(t => !rest(t)) && takt++ % 8 === 0) piep();
 }
 setInterval(ticken, 250);
 
 /* ---------- Zurück aus dem Hintergrund: gibt es eine neuere Fassung? Nie im Kochmodus, bei laufendem Timer oder beim Tippen ---------- */
-const stoert = () => ort().k || S.timer.length > 0 || dlg.open || vorlesen || /^(suche|notiz|artikel)$/.test(document.activeElement?.id) || document.visibilityState !== "visible";
+const stoert = () => ort().k || S.timer.length > 0 || dlg.open || vorlesen || /^(suche|notiz|artikel|essen)$/.test(document.activeElement?.id) || document.visibilityState !== "visible";
 let schaut = false;
 async function nachsehen() {
   if (schaut || self !== top || !location.protocol.startsWith("http") || stoert()) return;
@@ -616,7 +671,7 @@ async function nachsehen() {
 const SEITEN = { ideen, plan, einkauf: einkaufen, mehr: mehrSeite };
 function ort() {
   const h = decodeURIComponent(location.hash.slice(1)), k = h.endsWith("-kochen"), r = R.find(x => x.id === (k ? h.slice(0, -7) : h));
-  return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "", seite: !r && SEITEN[h] ? h : "" };
+  return { r, k: k && !!r, art: !r && h.startsWith("art-") ? h : "", seite: !r && SEITEN[h] ? h : "", jahr: h.match(/^rueckblick-(\d{4})$/)?.[1] };
 }
 let letzte = null, kochte = false;
 const stelle = {};
@@ -624,8 +679,8 @@ function zeigen() {
   const mit = R.find(x => x.variante && [`#${x.id}-variante`, `#${x.id}-original`].includes(location.hash)); // Link auf eine bestimmte Fassung
   if (mit) { S.variante[mit.id] = location.hash.endsWith("-variante"); history.replaceState(null, "", "#" + mit.id); }
   S.plan = S.plan.filter(e => e.d >= heute() && R.some(x => x.id === e.id)); S.korb = S.korb.filter(e => R.some(x => x.id === e.id));
-  const { r, k, art, seite: s } = ort(), hier = location.hash, fokus = document.activeElement?.id;
-  if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else if (s) SEITEN[s](); else bibliothek();
+  const { r, k, art, seite: s, jahr } = ort(), hier = location.hash, fokus = document.activeElement?.id;
+  if (r && k) kochen(r); else if (r) rezept(r); else if (art) artSeite(art); else if (s) SEITEN[s](); else if (jahr) rueckblick(jahr); else bibliothek();
   if (hier !== letzte) blattZu();
   reiter(); lesen();
   wachbleiben(k);
@@ -670,6 +725,7 @@ document.addEventListener("click", e => {
   if (b.id === "leeren") { blatt("Liste leeren?", `<p>Alle Gerichte und eigenen Artikel verschwinden von der Einkaufsliste.</p><button class="kn breit" id="leerenja">Liste leeren</button>`); return; }
   if (b.id === "leerenja") { S.korb = []; S.extra = []; S.gekauft = {}; blattZu(); return zeigen(); }
   if (b.id === "teilen") return teile(b, { text: einkauf() });
+  if (b.id === "jahrteilen") return teile(b, { text: jahrtext(ort().jahr) });
   if (b.id === "sichern") return void sicherungSpeichern();
   if (b.id === "laden") return document.getElementById("datei").click();
   if (b.id === "nurveg") { S.nurVeg = !S.nurVeg; R.forEach(x => { if (!fleischlos(x.kost)) delete S.variante[x.id]; }); return zeigen(); }
@@ -677,6 +733,7 @@ document.addEventListener("click", e => {
   if (!r) return;
   if (b.id === "mehr" || b.id === "weniger") { S.personen[r.id] = Math.min(MAX, Math.max(1, personen(r) + (b.id === "mehr" ? 1 : -1))); return zeigen(); }
   if (d.stimme) { abstimmen(r, +d.stimme); return zeigen(); }
+  if (d.ersatz) return ersatz(r, d.ersatz);
   if (b.id === "variante") { S.variante[r.id] = !inVariante(r); S.schritt[r.id] = 0; return zeigen(); }
   if (d.haken) { (S.haken[r.id] ??= {})[d.haken] = !S.haken[r.id][d.haken]; return zeigen(); }
   if (b.id === "hakenweg") { delete S.haken[r.id]; return zeigen(); }
@@ -694,6 +751,7 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("input", e => { if (e.target.id === "suche") { S.q = e.target.value; liste(); }
+  if (e.target.id === "essen" && e.target.value) { S.essen = { ...S.essen, [ort().r.id]: { um: e.target.value, tag: heute() } }; sichern(); ticken(); }
   if (e.target.id === "notiz") { const { r } = ort(), t = e.target.value; if (t.trim()) S.notiz[r.id] = t; else delete S.notiz[r.id]; wachsen(); sichern(); }
 });
 document.addEventListener("submit", e => {
